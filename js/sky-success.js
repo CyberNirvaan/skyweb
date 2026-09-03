@@ -1,0 +1,166 @@
+/**
+ * SKY — form submission confirmation popup.
+ *
+ * Shows a small confirmation with a one-time animated tick after a form is
+ * submitted. Used by the "Get a Free Quote" modal on the Company Setup pages
+ * and the "Request Advisory" modal on the Financial Solutions pages.
+ *
+ *   SkySuccess.show();                                  // default wording
+ *   SkySuccess.show({ title: '…', message: '…' });      // custom wording
+ *
+ * ---------------------------------------------------------------------------
+ * IMPORTANT — DELIVERY IS NOT WIRED UP YET
+ *
+ * SkySuccess.deliver() below is a placeholder. Until it is connected to a form
+ * provider or backend, submitted enquiries are NOT sent or stored anywhere and
+ * the popup is display only. See the comment on deliver() for how to wire it.
+ * ---------------------------------------------------------------------------
+ */
+window.SkySuccess = (function () {
+  'use strict';
+
+  var STYLE_ID = 'sky-success-styles';
+  var overlay = null;
+  var lastFocus = null;
+
+  /* Colours are literal, not CSS variables: this component is shared by two
+     stylesheets (startup.css and financial.css) that define different tokens
+     under the same names, so inheriting them would render differently — or
+     invisibly — depending on the page. */
+  var CSS = [
+    '.sky-ok{position:fixed;inset:0;z-index:9999;display:none;align-items:center;',
+    'justify-content:center;padding:20px;background:rgba(12,18,32,.55);',
+    '-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}',
+    '.sky-ok.open{display:flex}',
+    '.sky-ok__card{position:relative;width:100%;max-width:370px;padding:38px 30px 30px;',
+    'border-radius:16px;background:#fff;text-align:center;',
+    'box-shadow:0 24px 60px rgba(10,26,47,.28);',
+    'font-family:"Manrope","Segoe UI",system-ui,-apple-system,sans-serif;',
+    'animation:sky-ok-in .34s cubic-bezier(.22,.61,.36,1) both}',
+    '@keyframes sky-ok-in{from{opacity:0;transform:translateY(14px) scale(.96)}',
+    'to{opacity:1;transform:none}}',
+
+    '.sky-ok__close{position:absolute;top:10px;right:14px;border:0;background:none;',
+    'font-size:26px;line-height:1;color:#9aa4b5;cursor:pointer;padding:4px 6px}',
+    '.sky-ok__close:hover{color:#5a6473}',
+
+    '.sky-ok__mark{width:74px;height:74px;margin:0 auto 22px;border-radius:50%;',
+    'background:#16a34a;display:flex;align-items:center;justify-content:center;',
+    'box-shadow:0 0 0 0 rgba(22,163,74,.42);animation:sky-ok-pop .42s cubic-bezier(.22,.61,.36,1) both,',
+    'sky-ok-ring .9s ease-out .3s both}',
+    '@keyframes sky-ok-pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.08)}',
+    '100%{transform:scale(1);opacity:1}}',
+    '@keyframes sky-ok-ring{to{box-shadow:0 0 0 18px rgba(22,163,74,0)}}',
+
+    '.sky-ok__mark svg{width:40px;height:40px;display:block}',
+    '.sky-ok__mark path{stroke:#fff;stroke-width:3.2;stroke-linecap:round;',
+    'stroke-linejoin:round;fill:none;stroke-dasharray:32;stroke-dashoffset:32;',
+    'animation:sky-ok-tick .42s cubic-bezier(.65,0,.45,1) .3s forwards}',
+    '@keyframes sky-ok-tick{to{stroke-dashoffset:0}}',
+
+    '.sky-ok__title{margin:0 0 8px;font-size:1.12rem;font-weight:800;color:#0E2949;',
+    'line-height:1.35}',
+    '.sky-ok__msg{margin:0;font-size:.95rem;line-height:1.6;color:#5A6473}',
+
+    '@media (prefers-reduced-motion:reduce){',
+    '.sky-ok__card,.sky-ok__mark{animation:none}',
+    '.sky-ok__mark path{animation:none;stroke-dashoffset:0}}'
+  ].join('');
+
+  function injectStyles() {
+    if (document.getElementById(STYLE_ID)) return;
+    var s = document.createElement('style');
+    s.id = STYLE_ID;
+    s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+
+  function build() {
+    if (overlay) return overlay;
+    injectStyles();
+
+    overlay = document.createElement('div');
+    overlay.className = 'sky-ok';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-live', 'polite');
+    overlay.innerHTML =
+      '<div class="sky-ok__card">' +
+        '<button class="sky-ok__close" type="button" aria-label="Close">&times;</button>' +
+        '<div class="sky-ok__mark" aria-hidden="true">' +
+          '<svg viewBox="0 0 32 32"><path d="M7 16.5l6 6 12-13"/></svg>' +
+        '</div>' +
+        '<p class="sky-ok__title"></p>' +
+        '<p class="sky-ok__msg"></p>' +
+      '</div>';
+
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay || e.target.closest('.sky-ok__close')) hide();
+    });
+    document.body.appendChild(overlay);
+    return overlay;
+  }
+
+  function onKey(e) {
+    if (e.key === 'Escape') hide();
+  }
+
+  function show(opts) {
+    opts = opts || {};
+    var el = build();
+
+    el.querySelector('.sky-ok__title').textContent =
+      opts.title || 'Your Quote was sent to our team';
+    el.querySelector('.sky-ok__msg').textContent =
+      opts.message || 'Our Team Will Get In Touch You Shortly';
+
+    // Restart the tick animation so it replays on every submission.
+    var mark = el.querySelector('.sky-ok__mark');
+    var fresh = mark.cloneNode(true);
+    mark.parentNode.replaceChild(fresh, mark);
+
+    lastFocus = document.activeElement;
+    el.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+
+    var close = el.querySelector('.sky-ok__close');
+    if (close) close.focus();
+  }
+
+  function hide() {
+    if (!overlay) return;
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', onKey);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
+  }
+
+  /**
+   * Placeholder for actually delivering the enquiry.
+   *
+   * TO WIRE THIS UP LATER, replace the body with a call to your provider, e.g.
+   *
+   *   return fetch('https://api.web3forms.com/submit', {
+   *     method: 'POST',
+   *     headers: { 'Content-Type': 'application/json' },
+   *     body: JSON.stringify({ access_key: KEY_FOR[payload.formType], ...payload })
+   *   }).then(function (r) { return r.ok; });
+   *
+   * Route "quote" to enquiry@sky-corporateservices.com and "advisory" to
+   * finance@sky-corporateservices.com.
+   *
+   * Returns a promise so callers can await it before showing the popup.
+   */
+  function deliver(payload) {
+    console.warn(
+      '[SkySuccess] Delivery is not configured — this submission was not sent ' +
+      'or stored anywhere. Wire SkySuccess.deliver() to a form provider.',
+      payload
+    );
+    return Promise.resolve(false);
+  }
+
+  return { show: show, hide: hide, deliver: deliver };
+})();
