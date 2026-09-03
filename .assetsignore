@@ -1,0 +1,10 @@
+# Files here are NOT uploaded or served by Cloudflare (gitignore syntax).
+# Keeps the repo's plumbing out of the public site.
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+node_modules
+*.bak
+.DS_Store
+Thumbs.db
