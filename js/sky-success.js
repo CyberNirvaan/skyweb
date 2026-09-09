@@ -27,7 +27,8 @@ window.SkySuccess = (function () {
      under the same names, so inheriting them would render differently — or
      invisibly — depending on the page. */
   var CSS = [
-    '.sky-ok{position:fixed;inset:0;z-index:9999;display:none;align-items:center;',
+    /* Above the quote/advisory modals (10000) and the cookie banner (9998). */
+    '.sky-ok{position:fixed;inset:0;z-index:10001;display:none;align-items:center;',
     'justify-content:center;padding:20px;background:rgba(12,18,32,.55);',
     '-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}',
     '.sky-ok.open{display:flex}',
