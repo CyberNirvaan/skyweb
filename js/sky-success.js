@@ -57,6 +57,11 @@ window.SkySuccess = (function () {
     'animation:sky-ok-tick .42s cubic-bezier(.65,0,.45,1) .3s forwards}',
     '@keyframes sky-ok-tick{to{stroke-dashoffset:0}}',
 
+    // Error/warning variant: amber circle, static "!" (no green tick, no ring).
+    '.sky-ok__mark--error{background:#E0A83E;box-shadow:none;',
+    'animation:sky-ok-pop .42s cubic-bezier(.22,.61,.36,1) both}',
+    '.sky-ok__mark--error path{stroke-dasharray:none;stroke-dashoffset:0;animation:none}',
+
     '.sky-ok__title{margin:0 0 8px;font-size:1.12rem;font-weight:800;color:#0E2949;',
     'line-height:1.35}',
     '.sky-ok__msg{margin:0;font-size:.95rem;line-height:1.6;color:#5A6473}',
@@ -104,19 +109,32 @@ window.SkySuccess = (function () {
     if (e.key === 'Escape') hide();
   }
 
+  var TICK_SVG = '<svg viewBox="0 0 32 32"><path d="M7 16.5l6 6 12-13"/></svg>';
+  // Exclamation: a vertical stroke plus a dot (short round-capped segment).
+  var WARN_SVG = '<svg viewBox="0 0 32 32"><path d="M16 8.5v9.5"/><path d="M16 23.4v0.1"/></svg>';
+
   function show(opts) {
     opts = opts || {};
     var el = build();
+
+    // Treat it as an error/warning popup when asked, or when the wording is a
+    // failure message (the form fallbacks use "…could not send…"), so the icon
+    // never contradicts the text.
+    var isError = opts.variant === 'error' || /could not send/i.test(opts.title || '');
 
     el.querySelector('.sky-ok__title').textContent =
       opts.title || 'Your Quote was sent to our team';
     el.querySelector('.sky-ok__msg').textContent =
       opts.message || 'Our Team Will Get In Touch You Shortly';
 
-    // Restart the tick animation so it replays on every submission.
-    var mark = el.querySelector('.sky-ok__mark');
-    var fresh = mark.cloneNode(true);
-    mark.parentNode.replaceChild(fresh, mark);
+    // Rebuild the mark fresh so its entrance animation replays each time, and
+    // swap its icon/colour for success (green tick) vs error (amber "!").
+    var oldMark = el.querySelector('.sky-ok__mark');
+    var fresh = document.createElement('div');
+    fresh.className = 'sky-ok__mark' + (isError ? ' sky-ok__mark--error' : '');
+    fresh.setAttribute('aria-hidden', 'true');
+    fresh.innerHTML = isError ? WARN_SVG : TICK_SVG;
+    oldMark.parentNode.replaceChild(fresh, oldMark);
 
     lastFocus = document.activeElement;
     el.classList.add('open');
