@@ -9,11 +9,10 @@
  *   SkySuccess.show({ title: '…', message: '…' });      // custom wording
  *
  * ---------------------------------------------------------------------------
- * IMPORTANT — DELIVERY IS NOT WIRED UP YET
- *
- * SkySuccess.deliver() below is a placeholder. Until it is connected to a form
- * provider or backend, submitted enquiries are NOT sent or stored anywhere and
- * the popup is display only. See the comment on deliver() for how to wire it.
+ * DELIVERY: "Get a Free Quote" submissions are emailed via Web3Forms to the
+ * Gmail account this key was created under. See the setup note above deliver().
+ * If the key is ever unset, the quote form shows a "please call us" fallback
+ * instead of a false success.
  * ---------------------------------------------------------------------------
  */
 window.SkySuccess = (function () {
@@ -137,29 +136,66 @@ window.SkySuccess = (function () {
     lastFocus = null;
   }
 
-  /**
-   * Placeholder for actually delivering the enquiry.
-   *
-   * TO WIRE THIS UP LATER, replace the body with a call to your provider, e.g.
-   *
-   *   return fetch('https://api.web3forms.com/submit', {
-   *     method: 'POST',
-   *     headers: { 'Content-Type': 'application/json' },
-   *     body: JSON.stringify({ access_key: KEY_FOR[payload.formType], ...payload })
-   *   }).then(function (r) { return r.ok; });
-   *
-   * Route "quote" to enquiry@sky-corporateservices.com and "advisory" to
-   * finance@sky-corporateservices.com.
-   *
-   * Returns a promise so callers can await it before showing the popup.
-   */
+  // =======================================================================
+  //  DELIVERY — "Get a Free Quote" submissions are emailed via Web3Forms.
+  //
+  //  CONFIGURED: submissions are delivered to the Gmail account this Web3Forms
+  //  access key was created under. To change where they land, log in to
+  //  https://web3forms.com with the new account, copy its access key, and
+  //  replace the value below.
+  //
+  //  The key is safe to keep in this file: it can ONLY ever deliver to the
+  //  address it was created for, nothing else.
+  // =======================================================================
+  var WEB3FORMS_ACCESS_KEY = 'fdf8104c-1789-458f-be76-858f90c766db';
+
+  // Pull the applicant's email out of the message so replies go straight back.
+  function replyToFrom(message) {
+    var m = /Email:\s*(\S+@\S+\.\S+)/i.exec(message || '');
+    return m ? m[1].replace(/[.,;]$/, '') : '';
+  }
+
   function deliver(payload) {
-    console.warn(
-      '[SkySuccess] Delivery is not configured — this submission was not sent ' +
-      'or stored anywhere. Wire SkySuccess.deliver() to a form provider.',
-      payload
-    );
-    return Promise.resolve(false);
+    payload = payload || {};
+
+    // Only the "Get a Free Quote" form is wired to email at the moment.
+    if (payload.formType !== 'quote') {
+      console.warn('[SkySuccess] No delivery configured for form type:', payload.formType);
+      return Promise.resolve(false);
+    }
+
+    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.indexOf('PASTE_') === 0) {
+      console.warn(
+        '[SkySuccess] Web3Forms access key not set — this quote was NOT emailed. ' +
+        'Add your key near the top of js/sky-success.js (see the setup note).'
+      );
+      return Promise.resolve(false);
+    }
+
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: 'New "Get a Free Quote" — SKY Company Setup',
+        from_name: 'SKY Corporate Services website',
+        replyto: replyToFrom(payload.message),
+        page: payload.source || 'SKY Company Setup',
+        message: payload.message || '(no details captured)'
+      })
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (data) {
+        if (!data.success) {
+          console.error('[SkySuccess] Web3Forms rejected the submission:', data);
+          return false;
+        }
+        return true;
+      })
+      .catch(function (err) {
+        console.error('[SkySuccess] Could not reach Web3Forms:', err);
+        return false;
+      });
   }
 
   return { show: show, hide: hide, deliver: deliver };

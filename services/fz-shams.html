@@ -308,10 +308,14 @@
       +'Name: '+g('fullname')+'%0A'+'Email: '+g('email')+'%0A'
       +'Phone: '+(g('countrycode')||'%2B971')+' '+g('phone')+'%0A'+'Service: '+g('service')+'%0A'+'Enquiry: '+g('enquiry');
     if(window.SkySuccess){
-      SkySuccess.deliver({formType:'quote',source:'SKY Company Setup',message:decodeURIComponent(msg)});
       if(window.closeQuoteModal) closeQuoteModal();
-      try{ f.reset(); }catch(_){}
       SkySuccess.show({title:'Your Quote was sent to our team',message:'Our Team Will Get In Touch You Shortly'});
+      try{ f.reset(); }catch(_){}
+      SkySuccess.deliver({formType:'quote',source:'SKY Company Setup',message:decodeURIComponent(msg)}).then(function(ok){
+        if(ok===false){
+          SkySuccess.show({title:'We could not send that just now',message:'Please call +971 55 835 3283 or email enquiry@sky-corporateservices.com and we will pick it up right away.'});
+        }
+      });
     }
     return false;
   }
