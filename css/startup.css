@@ -1050,7 +1050,18 @@ nav.svc .drop a,nav.svc .drop .subitem>a{white-space:nowrap}
 /* ============================================================================
    IT Services — interactive golden fluid hero
    ========================================================================== */
-.hero-fluid{position:relative;overflow:hidden;isolation:isolate;background:#080A18}
+/* Same rule as .hero-bg: fill exactly one screenful (viewport minus the sticky
+   top bar) so the blue section below never bleeds into the first view.
+   The fluid canvas is inset:0 / 100%, so it grows with the hero. */
+.hero-fluid{
+  position:relative;overflow:hidden;isolation:isolate;background:#080A18;
+  display:flex;align-items:center;
+  /* .hero-lite adds a pale 1px bottom border for a LIGHT hero; on this dark
+     one it showed as a thin light line at the fold, so drop it. */
+  border-bottom:0;
+  min-height:calc(100vh - var(--hdr-h));
+  min-height:calc(100svh - var(--hdr-h));
+}
 .hero-fluid .fluid-wrap{position:absolute;inset:0;z-index:0;pointer-events:none}
 .hero-fluid .fluid-canvas{
   position:absolute;inset:0;width:100%;height:100%;display:block;
