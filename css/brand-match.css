@@ -18,7 +18,7 @@
 /* ---- Logo: same height as the homepage bar ------------------------------ */
 header.top img.logo,
 .brand__logo {
-  height: 92px;
+  height: 82px;
   width: auto;
 }
 
@@ -26,7 +26,7 @@ header.top img.logo,
    larger logo — otherwise the lockup overflows the bar. */
 .fin-header__bar {
   height: auto;
-  min-height: 110px;
+  min-height: 100px;
   padding: 9px 0;
 }
 
@@ -78,13 +78,13 @@ header.top img.logo,
 /* ---- Keep it sane on smaller screens ----------------------------------- */
 @media (max-width: 940px) {
   header.top img.logo,
-  .brand__logo { height: 74px; }
-  .fin-header__bar { min-height: 92px; }
+  .brand__logo { height: 66px; }
+  .fin-header__bar { min-height: 84px; }
 }
 @media (max-width: 720px) {
   header.top img.logo,
-  .brand__logo { height: 62px; }
-  .fin-header__bar { min-height: 80px; }
+  .brand__logo { height: 56px; }
+  .fin-header__bar { min-height: 74px; }
 }
 
 /* ==========================================================================
