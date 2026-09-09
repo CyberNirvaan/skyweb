@@ -259,3 +259,32 @@
     init();
   }
 })();
+
+/* ============================================================================
+   Phone fields accept digits only.
+
+   type="tel" / inputmode="numeric" only hint the on-screen keyboard — a
+   desktop keyboard can still type letters. This strips every non-digit as the
+   user types or pastes, and restores the caret to where it was rather than
+   throwing it to the end of the field.
+
+   Delegated from document so it covers the "Get a Free Quote" modal too.
+   ========================================================================== */
+(function () {
+  'use strict';
+  function digitsOnly(el) {
+    var before = el.value;
+    var after = before.replace(/\D+/g, '');
+    if (after === before) return;                 // nothing to strip
+    var caret = el.selectionStart;
+    // count the non-digits that sat before the caret — that is how far it moves
+    var removedBefore = before.slice(0, caret).replace(/\d+/g, '').length;
+    el.value = after;
+    var pos = Math.max(0, caret - removedBefore);
+    try { el.setSelectionRange(pos, pos); } catch (e) {}
+  }
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'INPUT' && t.name === 'phone') digitsOnly(t);
+  });
+})();

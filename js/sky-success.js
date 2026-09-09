@@ -9,10 +9,10 @@
  *   SkySuccess.show({ title: '…', message: '…' });      // custom wording
  *
  * ---------------------------------------------------------------------------
- * DELIVERY: "Get a Free Quote" submissions are emailed via Web3Forms to the
- * Gmail account this key was created under. See the setup note above deliver().
- * If the key is ever unset, the quote form shows a "please call us" fallback
- * instead of a false success.
+ * DELIVERY: form submissions are emailed via Web3Forms. Each form type has its
+ * own key/inbox — "Get a Free Quote" and "Request Advisory". See the WEB3FORMS
+ * map above deliver(). If a key is unset, that form shows a "please call us"
+ * fallback instead of a false success.
  * ---------------------------------------------------------------------------
  */
 window.SkySuccess = (function () {
@@ -137,17 +137,30 @@ window.SkySuccess = (function () {
   }
 
   // =======================================================================
-  //  DELIVERY — "Get a Free Quote" submissions are emailed via Web3Forms.
+  //  DELIVERY — form submissions are emailed via Web3Forms.
   //
-  //  CONFIGURED: submissions are delivered to the Gmail account this Web3Forms
-  //  access key was created under. To change where they land, log in to
-  //  https://web3forms.com with the new account, copy its access key, and
-  //  replace the value below.
+  //  Each form type has its own Web3Forms access key, so each goes to its own
+  //  inbox. A key can ONLY ever deliver to the account it was created under, so
+  //  it is safe to keep here. To change where a form's emails land, log in to
+  //  https://web3forms.com with the destination account and swap its key below.
   //
-  //  The key is safe to keep in this file: it can ONLY ever deliver to the
-  //  address it was created for, nothing else.
+  //    quote    -> "Get a Free Quote" (Company Setup pages)
+  //                -> the Gmail this key was created under (sky.csfzc@gmail.com)
+  //    advisory -> "Request Advisory" (Financial Solutions pages)
+  //                -> finance@sky-corporateservices.com
   // =======================================================================
-  var WEB3FORMS_ACCESS_KEY = 'fdf8104c-1789-458f-be76-858f90c766db';
+  var WEB3FORMS = {
+    quote: {
+      key: 'fdf8104c-1789-458f-be76-858f90c766db',
+      subject: 'New "Get a Free Quote" — SKY Company Setup',
+      fallbackPage: 'SKY Company Setup'
+    },
+    advisory: {
+      key: '2d9c9061-6b6c-4a00-87bf-b45ed1de9fe7',
+      subject: 'New "Request Advisory" — SKY Financial Solutions',
+      fallbackPage: 'SKY Financial Solutions'
+    }
+  };
 
   // Pull the applicant's email out of the message so replies go straight back.
   function replyToFrom(message) {
@@ -157,17 +170,17 @@ window.SkySuccess = (function () {
 
   function deliver(payload) {
     payload = payload || {};
+    var cfg = WEB3FORMS[payload.formType];
 
-    // Only the "Get a Free Quote" form is wired to email at the moment.
-    if (payload.formType !== 'quote') {
+    if (!cfg) {
       console.warn('[SkySuccess] No delivery configured for form type:', payload.formType);
       return Promise.resolve(false);
     }
 
-    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY.indexOf('PASTE_') === 0) {
+    if (!cfg.key || cfg.key.indexOf('PASTE_') === 0) {
       console.warn(
-        '[SkySuccess] Web3Forms access key not set — this quote was NOT emailed. ' +
-        'Add your key near the top of js/sky-success.js (see the setup note).'
+        '[SkySuccess] Web3Forms key not set for "' + payload.formType + '" — this ' +
+        'submission was NOT emailed. Add the key in js/sky-success.js.'
       );
       return Promise.resolve(false);
     }
@@ -176,11 +189,11 @@ window.SkySuccess = (function () {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        access_key: WEB3FORMS_ACCESS_KEY,
-        subject: 'New "Get a Free Quote" — SKY Company Setup',
+        access_key: cfg.key,
+        subject: cfg.subject,
         from_name: 'SKY Corporate Services website',
         replyto: replyToFrom(payload.message),
-        page: payload.source || 'SKY Company Setup',
+        page: payload.source || cfg.fallbackPage,
         message: payload.message || '(no details captured)'
       })
     })
