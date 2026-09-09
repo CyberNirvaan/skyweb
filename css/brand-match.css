@@ -227,31 +227,3 @@ nav.svc > .item > a { padding-left: 7px; padding-right: 7px; }
   border-color: #D9A241;
 }
 
-/* ---- Social links in the contact block ----------------------------------
-   Sits between the office address and the "Message us on WhatsApp" button.
-   The .contact block is dark navy, so these are light-on-dark with a gold
-   hover. The extra .contact prefix beats `.contact a`, which would otherwise
-   give every icon the dashed underline used for text links in that block. */
-.socials { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
-.contact .socials .soc,
-.socials .soc {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.10);
-  border: 1px solid rgba(255, 255, 255, 0.30);
-  color: #fff;
-  transition: background .2s, border-color .2s, color .2s, transform .15s;
-}
-.socials .soc svg { width: 17px; height: 17px; fill: currentColor; display: block; }
-.contact .socials .soc:hover,
-.socials .soc:hover {
-  background: #E9A94D;
-  border-color: #E9A94D;
-  color: #12263F;
-  transform: translateY(-2px);
-}
-.socials .soc:focus-visible { outline: 2px solid #E9A94D; outline-offset: 3px; }
