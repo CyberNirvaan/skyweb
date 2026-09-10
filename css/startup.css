@@ -236,7 +236,11 @@ footer.f{background:#111111;color:#9FAFAC;text-align:center;padding:26px 0;font-
 .wa svg{width:30px;height:30px;fill:#fff}
 
 @media(max-width:940px){
-  nav.svc{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--card);border-bottom:1px solid var(--line);padding:8px 6vw 16px;box-shadow:0 16px 30px rgba(26,26,26,.12)}
+  /* The mobile panel expands every dropdown inline, so it runs far taller than
+     the screen. Cap it to the space under the sticky header and let it scroll
+     on its own, otherwise the items past the fold can't be reached. */
+  nav.svc{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--card);border-bottom:1px solid var(--line);padding:8px 6vw 16px;box-shadow:0 16px 30px rgba(26,26,26,.12);
+    max-height:calc(100vh - var(--hdr-h));max-height:calc(100svh - var(--hdr-h));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   nav.svc.open{display:flex}
   nav.svc>.item>a{padding:12px 6px}
   header.top img.logo{height:78px}

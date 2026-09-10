@@ -713,6 +713,9 @@ a { color: inherit; }
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.09), transparent);
   transform: rotate(18deg);
   animation: sheen 6s ease-in-out infinite;
+  /* It sweeps straight across the CTA button and paints above it, so without
+     this it swallows the tap every time the sweep is over the button. */
+  pointer-events: none;
 }
 @keyframes sheen {
   0%   { left: -30%; }

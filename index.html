@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
   <link rel="stylesheet" href="css/socials.css?v=1">
   <link rel="stylesheet" href="css/mobile-perf.css?v=1">
 </head>
@@ -300,7 +300,18 @@
     var explore = document.querySelector('.hero-cta a[href="#services"]');
     var services = document.getElementById('services');
     if (explore && services && !reduce) {
-      explore.addEventListener('click', function () {
+      explore.addEventListener('click', function (e) {
+        /* Starting the keyframes cancels whatever scroll the browser has in
+           flight — the fragment jump to #services included — which left the
+           link changing the hash and going nowhere. So take the scroll off the
+           browser: land on the section instantly, and let the pull-up supply
+           the motion, which is what it was there for. */
+        e.preventDefault();
+        var top = services.getBoundingClientRect().top + window.pageYOffset
+                  - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0);
+        window.scrollTo({ top: top, behavior: 'instant' });
+        if (history.replaceState) history.replaceState(null, '', '#services');
+
         var cards = [].slice.call(services.querySelectorAll('.service-card'));
         var below = [].slice.call(document.querySelectorAll('#services ~ *'));
         var seq = cards.concat(below);
@@ -340,6 +351,6 @@
   })();
   </script>
 
-  <script src="js/sky-cookies.js?v=2" defer></script>
+  <script src="js/sky-cookies.js?v=4" defer></script>
 </body>
 </html>

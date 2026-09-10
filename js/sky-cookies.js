@@ -67,7 +67,13 @@
 
   var css = ''
   + '.sky-cc,.sky-cc *{box-sizing:border-box}'
-  + '.sky-cc{position:fixed;left:22px;bottom:22px;z-index:9998;'
+  /* pointer-events:none is load-bearing. The root keeps the card's layout box
+     even when the card is parked off-screen, and it is never removed after a
+     choice is made — so without this it stays behind as an invisible fixed
+     block over the bottom of every page, eating taps on whatever is under it
+     (the lower half of the open mobile menu, among other things). The card
+     takes pointer-events back below, but only while it is actually open. */
+  + '.sky-cc{position:fixed;left:22px;bottom:22px;z-index:9998;pointer-events:none;'
   +   'font-family:"Manrope","Segoe UI",system-ui,sans-serif}'
   /* ---- the box: parked off-screen left, slides in on .is-open ---- */
   + '.sky-cc__card{width:352px;max-width:calc(100vw - 44px);background:#fff;'
@@ -97,6 +103,12 @@
   + '.sky-cc__link:hover{color:#B87A20}'
   + '@media (max-width:520px){.sky-cc{left:14px;right:14px;bottom:14px}'
   +   '.sky-cc__card{width:auto;max-width:none}}'
+  /* On a phone the open card fills the bottom of the screen, which is where
+     the bottom half of an open nav panel is. The menu is something the visitor
+     just asked for, so it wins; the card comes back when the menu closes.
+     Both selectors are here because the site runs two nav systems. */
+  + '@media (max-width:1260px){body:has(.fin-nav.is-open) .sky-cc__card,'
+  +   'body:has(nav.svc.open) .sky-cc__card{opacity:0;pointer-events:none}}'
   + '@media (prefers-reduced-motion:reduce){.sky-cc__card{transition:opacity .25s ease}}';
 
   function injectCSS() {

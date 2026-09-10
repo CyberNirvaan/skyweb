@@ -649,9 +649,15 @@ input[type=range]::-moz-range-thumb{
     background:var(--white);border-bottom:1px solid var(--line);
     box-shadow:var(--shadow-md);padding:12px;margin:0;
     display:none;
+    /* Cap the panel to the space under the sticky header and scroll it there,
+       so nothing falls off the bottom on a short screen. */
+    max-height:calc(100vh - var(--header-h));max-height:calc(100svh - var(--header-h));
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   }
   .fin-nav.is-open{display:flex}
-  .fin-nav a{padding:12px 14px}
+  /* nowrap and flex:none are there to hold the desktop row together; in the
+     stacked panel they only stop long labels wrapping, so drop both. */
+  .fin-nav a{padding:12px 14px;font-size:.95rem;white-space:normal;flex:1 1 auto}
   .fin-nav a::after{display:none}
   .fin-nav a.is-active{background:var(--paper)}
   .nav-toggle{display:flex}
@@ -795,17 +801,30 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
 @media (max-width:1260px){
   /* In the stacked mobile panel the dropdown just lists inline — there is no
      hover to open it on touch. */
-  .fin-nav .drop{
+  /* The wrappers are inline <span>s. Out of the absolute dropdown they stay
+     inline, and an inline box gives its block children no indent — every level
+     landed flush against the top-level links with the border-left showing up
+     as a stray fragment. Blocking them out is what makes the nesting read. */
+  .fin-nav .has-drop,.fin-nav .has-sub{display:block}
+  .fin-nav .drop,.fin-nav .sub{
+    display:block;
     position:static;opacity:1;visibility:visible;transform:none;
     box-shadow:none;border:0;border-left:2px solid var(--line);
-    border-radius:0;margin:2px 0 6px 14px;padding:0 0 0 8px;min-width:0;
+    border-radius:0;margin:2px 0 8px 20px;padding:2px 0 2px 10px;min-width:0;
+  }
+  /* Children sit a step down in weight and keep a 44px-tall tap target. */
+  .fin-nav .drop a,.fin-nav .sub a{
+    padding:11px 12px;font-size:.92rem;font-weight:600;white-space:normal;
+  }
+  /* A group's own link heads its list, so it reads as a heading rather than as
+     another sibling of the children underneath it. Ordered after the rule
+     above because .has-sub > a matches both at the same specificity. */
+  .fin-nav .has-drop > a,.fin-nav .has-sub > a{
+    display:block;color:var(--navy);font-weight:800;
+    font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+    padding:12px 14px 6px;
   }
   .fin-nav .has-drop > a::before{display:none}
-  .fin-nav .sub{
-    position:static;opacity:1;visibility:visible;transform:none;
-    box-shadow:none;border:0;border-left:2px solid var(--line);
-    border-radius:0;margin:2px 0 6px 14px;padding:0 0 0 8px;min-width:0;
-  }
   .fin-nav .has-sub > a::after{display:none}
 }
 
