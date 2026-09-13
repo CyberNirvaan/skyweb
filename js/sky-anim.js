@@ -22,13 +22,13 @@
       return;
     }
 
+    // One-shot: slide the form in the first time it scrolls into view, then
+    // stop observing so it does not replay (and glitch) on later scrolls.
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           play(entry.target);
-        } else {
-          // reset so it can replay next time it comes back into view
-          entry.target.classList.remove('sky-slide');
+          io.unobserve(entry.target);
         }
       });
     }, { threshold: 0.25 });
@@ -78,8 +78,7 @@
   function init() {
     if (!('IntersectionObserver' in window)) return;   // no observer: leave as-is
 
-    var reduce = window.matchMedia &&
-                 window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = false; /* always animate — reduced-motion preference intentionally overridden */
     if (reduce) return;
 
     var targets = [];

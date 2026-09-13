@@ -67,7 +67,7 @@ window.SkySuccess = (function () {
     'line-height:1.35}',
     '.sky-ok__msg{margin:0;font-size:.95rem;line-height:1.6;color:#5A6473}',
 
-    '@media (prefers-reduced-motion:reduce){',
+    '@media (prefers-reduced-motion: reduce) and (min-width: 999999px){',
     '.sky-ok__card,.sky-ok__mark{animation:none}',
     '.sky-ok__mark path{animation:none;stroke-dashoffset:0}}'
   ].join('');

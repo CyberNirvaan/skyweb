@@ -257,7 +257,7 @@ footer.f{background:#111111;color:#9FAFAC;text-align:center;padding:26px 0;font-
   .g2,.g3,.g4,.steps,.pricing{grid-template-columns:1fr}
   header.top img.logo{height:62px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion: reduce) and (min-width: 999999px){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* --- 3-column numbered grid (Why Choose <Free Zone>?) --- */
 .numgrid.cols3{grid-template-columns:repeat(3,1fr);gap:30px 40px}
@@ -317,7 +317,7 @@ table.feattable tr:last-child th,table.feattable tr:last-child td{border-bottom:
    Without JS the form simply shows as normal - it is never left hidden. */
 .hero-two .hero-form.sky-slide{animation:skySlideInRight .9s cubic-bezier(.22,.61,.36,1) both}
 /* motion-sensitive visitors get a plain fade instead of the travel */
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion: reduce) and (min-width: 999999px){
   .hero-two .hero-form.sky-slide{animation:skyFadeIn .45s ease both}
 }
 
@@ -383,7 +383,7 @@ footer.f .foot-tag{color:var(--yellow);font-weight:600}
   animation:hfSlideInRight 1.9s cubic-bezier(.22,.61,.36,1) .3s both;
   will-change:transform,opacity;
 }
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion: reduce) and (min-width: 999999px){
   .hero-bg.hero--home .hero-form{ animation:none; opacity:1; transform:none; }
 }
 
@@ -505,7 +505,7 @@ nav.svc>.item:hover>a::before{ left:10px; right:10px }
 
 /* --- Motion-sensitive visitors: hold everything still. The resting state is
    already the visible one, so nothing is lost by switching it all off. --- */
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion: reduce) and (min-width: 999999px){
   .sky-in,
   .hero-bg .kicker, .hero-bg h1, .hero-bg .sub, .hero-bg .cta, .hero-bg .crumb,
   .hero-bg .hero-bg-img, .top-phone, .top-phone:hover svg, .btn-gold:hover::after{
@@ -591,6 +591,116 @@ nav.svc>.item:hover>a::before{ left:10px; right:10px }
   .offer-band .ob-sep{width:auto;height:1px;min-height:0}
   .offer-band .ob-item{justify-content:flex-start}
 }
+
+/* --- Company Setup: top section spacing after hero removed --------------- */
+.hubs-top{padding-top:clamp(40px,6vw,72px)}
+
+/* --- Enhanced promotional discount band --------------------------------- */
+.offer-band--promo{
+  position:relative;overflow:hidden;
+  justify-content:space-between;gap:clamp(16px,3vw,30px);
+  background:linear-gradient(120deg,#F3C877 0%,var(--yellow) 42%,var(--yellow-dk) 100%);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 22px 46px rgba(217,162,65,.45),inset 0 1px 0 rgba(255,255,255,.6);
+}
+/* soft diagonal sheen sweeping across the band */
+.offer-band--promo::before{
+  content:"";position:absolute;top:0;left:-30%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-18deg);animation:obSheen 5.5s ease-in-out 1.2s infinite;
+  pointer-events:none;
+}
+@keyframes obSheen{0%{left:-40%}55%,100%{left:130%}}
+.offer-band--promo .ob-tag{
+  position:absolute;top:0;left:0;
+  font-family:var(--font);font-weight:800;font-size:.66rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--yellow);background:var(--charcoal);
+  padding:6px 14px;border-radius:0 0 12px 0;box-shadow:0 6px 14px rgba(26,26,26,.28);
+}
+.offer-band--promo .ob-item{gap:18px;align-items:center;padding-top:12px}
+.offer-band--promo .ob-pct{
+  flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:88px;padding:12px 16px;border-radius:14px;line-height:1;
+  background:var(--charcoal);color:var(--yellow);
+  box-shadow:0 10px 22px rgba(26,26,26,.32),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.offer-band--promo .ob-pct-num{font-family:var(--disp);font-size:2rem;letter-spacing:.01em}
+.offer-band--promo .ob-pct-lbl{font-family:var(--font);font-weight:800;font-size:.72rem;letter-spacing:.22em;margin-top:3px}
+.offer-band--promo .ob-text{color:var(--charcoal)}
+.offer-band--promo .ob-text b{font-size:1.28rem}
+.offer-band--promo .ob-cta{
+  position:relative;flex:none;white-space:nowrap;
+  font-family:var(--font);font-weight:800;font-size:.92rem;
+  color:var(--yellow);background:var(--charcoal);
+  padding:13px 22px;border-radius:12px;
+  box-shadow:0 12px 26px rgba(26,26,26,.3);
+  transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.offer-band--promo .ob-cta:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(26,26,26,.42);filter:brightness(1.08)}
+@media(max-width:760px){
+  .offer-band--promo{flex-direction:column;align-items:stretch;text-align:center}
+  .offer-band--promo .ob-item{flex-direction:column;text-align:center;padding-top:22px}
+  .offer-band--promo .ob-cta{align-self:center}
+}
+
+/* --- "See more" free-zones card ----------------------------------------- */
+.card--seemore{display:flex !important;flex-direction:column;justify-content:center;
+  background:linear-gradient(135deg,var(--gold-dk),var(--gold));border-color:var(--gold-dk)}
+.card--seemore h3{color:#fff}
+.card--seemore p{color:rgba(255,255,255,.9)}
+.card--seemore .seemore-link{display:inline-block;margin-top:14px;font-weight:800;color:#fff;
+  font-size:.95rem;transition:transform .2s}
+.card--seemore:hover{border-color:var(--yellow) !important}
+.card--seemore:hover .seemore-link{transform:translateX(4px)}
+.card--seemore:hover h3{color:#fff}
+
+/* --- VAT page closing band (brand deep-teal, two columns) ---------------- */
+.vat-band{background:linear-gradient(135deg,#041A63 0%,#0B3BD6 55%,#1450FF 120%);position:relative;overflow:hidden}
+.vat-band::after{content:"";position:absolute;inset:0;background:radial-gradient(1200px 400px at 15% -20%,rgba(91,140,255,.32),transparent 60%);pointer-events:none}
+.vat-band .wrap{position:relative;z-index:1}
+.vat-band__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px)}
+.vat-band__kicker{color:var(--gold-lt);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.74rem;margin-bottom:10px}
+.vat-band__col h2{color:#fff;font-size:clamp(1.5rem,3vw,2.1rem)}
+.vat-band__p{color:#DDE9E6;margin-top:16px;line-height:1.7}
+.vat-band__checks{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.vat-band__checks li{position:relative;padding-left:34px;color:#EAF3F0;font-weight:600;font-size:1.02rem}
+.vat-band__checks li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,var(--yellow),var(--yellow-dk));box-shadow:0 4px 10px rgba(230,180,90,.4)}
+.vat-band__checks li::after{content:"";position:absolute;left:7px;top:6px;width:6px;height:11px;
+  border:solid var(--charcoal);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+@media(max-width:820px){.vat-band__grid{grid-template-columns:1fr;gap:36px}}
+
+/* --- Free Zones directory page (image tiles by emirate) ------------------ */
+.fz-group-head{margin:0 0 26px}
+.fz-group-head .kicker{color:var(--gold)}
+.fz-group-head h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin-top:8px;color:var(--navy)}
+.alt .fz-group-head .kicker{color:var(--blue-bright)}
+.alt .fz-group-head h2{color:#fff}
+.fz-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.fz-tile{position:relative;display:block;min-height:238px;border-radius:16px;overflow:hidden;
+  background-size:cover;background-position:center;border:2.5px solid var(--yellow);
+  box-shadow:0 14px 30px rgba(26,26,26,.12);
+  transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s,border-color .3s}
+.fz-tile:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(26,26,26,.22);border-color:var(--yellow-dk)}
+.fz-tile__scrim{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(4,26,99,.05) 0%,rgba(4,26,99,.4) 48%,rgba(4,26,99,.92) 100%);
+  transition:background .3s}
+.fz-tile:hover .fz-tile__scrim{background:linear-gradient(180deg,rgba(4,26,99,.18) 0%,rgba(4,26,99,.56) 48%,rgba(4,26,99,.96) 100%)}
+.fz-tile__body{position:absolute;left:0;right:0;bottom:0;padding:20px 22px;display:flex;flex-direction:column;gap:6px;z-index:1}
+.fz-tile__name{font-family:var(--disp);font-size:1.3rem;color:#fff;line-height:1.16}
+.fz-tile__desc{color:#E4EBE9;font-size:.9rem;line-height:1.48;
+  opacity:0;max-height:0;transform:translateY(8px);overflow:hidden;
+  transition:opacity .3s,max-height .35s,transform .3s}
+.fz-tile:hover .fz-tile__desc,.fz-tile:focus-visible .fz-tile__desc{opacity:1;max-height:130px;transform:translateY(0)}
+.fz-tile::after{content:"\2192";position:absolute;top:14px;right:16px;z-index:1;
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--yellow),var(--yellow-dk));color:var(--charcoal);
+  font-weight:800;font-size:1.05rem;opacity:0;transform:translateY(-4px);transition:opacity .3s,transform .3s}
+.fz-tile:hover::after{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.fz-tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.fz-tiles{grid-template-columns:1fr}
+  .fz-tile__desc{opacity:1;max-height:130px;transform:none}
+  .fz-tile::after{opacity:1;transform:none}}
 
 /* ============================================================
    Top-bar: grouped free-zone flyout under Company Setup
@@ -1037,7 +1147,7 @@ nav.svc .drop a,nav.svc .drop .subitem>a{white-space:nowrap}
 @media(max-width:900px){
   .reviews-track{animation-duration:62s}
 }
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion: reduce) and (min-width: 999999px){
   .reviews-track{animation:none}
   .reviews-viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
   .reviews-viewport .reviews-track[aria-hidden="true"]{display:none}
@@ -1095,7 +1205,7 @@ nav.svc .drop a,nav.svc .drop .subitem>a{white-space:nowrap}
   50%{transform:translate(2%,-3%)} 75%{transform:translate(-2%,-2%)}
   100%{transform:translate(0,0)}
 }
-@media(prefers-reduced-motion:reduce){ .hero-fluid .fluid-grain{animation:none} }
+@media (prefers-reduced-motion: reduce) and (min-width: 999999px){ .hero-fluid .fluid-grain{animation:none} }
 
 /* the hero's own content sits above the fluid and turns light */
 .hero-fluid > .wrap{position:relative;z-index:2}
@@ -1188,7 +1298,7 @@ nav.svc .drop a,nav.svc .drop .subitem>a{white-space:nowrap}
 }
 .quick-links .ql-sub a:hover{color:var(--yellow)}
 @keyframes qlOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion: reduce) and (min-width: 999999px){
   .quick-links .ql-sub{animation:none}
   .quick-links .ql-group > summary::after{transition:none}
 }

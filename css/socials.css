@@ -60,6 +60,6 @@
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 999999px) {
   .socials .soc { transition: none; }
 }

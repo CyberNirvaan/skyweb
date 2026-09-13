@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=9">
-  <link rel="stylesheet" href="css/socials.css?v=1">
-  <link rel="stylesheet" href="css/mobile-perf.css?v=1">
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/socials.css?v=2">
+  <link rel="stylesheet" href="css/mobile-perf.css?v=2">
 </head>
 <body class="home">
 
@@ -227,7 +227,7 @@
 
   <script>
   (function () {
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = false; /* always animate — reduced-motion preference intentionally overridden */
 
     /* Scroll-reveal */
     var reveals = document.querySelectorAll('[data-reveal]');
@@ -268,10 +268,11 @@
     if (!('IntersectionObserver' in window)) {
       counters.forEach(countUp);
     } else {
+      /* One-shot: count up the first time the stat scrolls into view, then
+         stop observing so it never resets to 0 and re-counts on later scrolls. */
       var cio = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (e.isIntersecting) { countUp(e.target); }
-          else { if (e.target._raf) cancelAnimationFrame(e.target._raf); e.target.textContent = '0'; }
+          if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
         });
       }, { threshold: 0.5 });
       counters.forEach(function (el) { cio.observe(el); });
@@ -351,6 +352,5 @@
   })();
   </script>
 
-  <script src="js/sky-cookies.js?v=4" defer></script>
 </body>
 </html>

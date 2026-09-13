@@ -22,8 +22,7 @@
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion = false; /* always animate — reduced-motion preference intentionally overridden */
 
   /* ---------- 1  Sticky header shadow ------------------------------------ */
   (function stickyHeader() {

@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var REDUCED = false; /* always animate — reduced-motion preference intentionally overridden */
 
   /* the brand gold and the logo blue, interleaved so the two hues braid
      through each other as the dye spreads */

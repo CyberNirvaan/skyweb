@@ -800,7 +800,7 @@ a { color: inherit; }
 .faq details p { color: var(--mist-dim); padding: 0 0 20px; font-size: 0.94rem; }
 
 /* Keep everything legible if motion is reduced */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (min-width: 999999px) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .ascent path.track { stroke-dashoffset: 0; }
   .ascent path.head, .ascent circle { opacity: 1; }
@@ -1054,7 +1054,7 @@ body.home .hero {
    the two do not compound into a skew */
 .service-card.pull-up{ transform:none }
 
-@media (prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion: reduce) and (min-width: 999999px){
   .pull-up{ animation:none }
   .hero .hero-cta{ transform:none }
 }
