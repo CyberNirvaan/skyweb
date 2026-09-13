@@ -599,6 +599,9 @@ input[type=range]::-moz-range-thumb{
    the file — every section still renders exactly as it should. Nothing on this
    page depends on JavaScript to become visible. */
 @keyframes finRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* Below-fold blocks are hidden by JS (js/financial.js) until they scroll in, so
+   they rise in cleanly instead of flashing. Set by script only — no JS, no class. */
+.reveal-armed{opacity:0}
 .reveal-in{animation:finRise .7s var(--ease) both;animation-delay:var(--d,0ms)}
 
 /* Available to screen readers, absent from the page. */
@@ -1097,7 +1100,8 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
   from{ transform:translateX(-100%) }
   to  { transform:translateX(0) }
 }
-.fin-reviews-viewport:hover .fin-reviews-track,
+/* Hover no longer pauses the marquee — the reviews keep moving under the cursor.
+   Focus (keyboard) still pauses so a focused card can be read. */
 .fin-reviews-viewport:focus-within .fin-reviews-track{ animation-play-state:paused }
 .fin-reviews-track .fin-review{ flex:none;width:min(360px,78vw);margin:0 }
 
@@ -1107,3 +1111,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
   .fin-reviews-viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
   .fin-reviews-viewport .fin-reviews-track[aria-hidden="true"]{display:none}
 }
+
+/* Phone (tel:) and email (mailto:) contact links in brand gold. */
+.fin-contact a[href^="tel:"],
+.fin-contact a[href^="mailto:"]{ color:var(--gold); border-bottom-color:rgba(242,200,121,.45) }

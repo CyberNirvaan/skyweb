@@ -406,6 +406,10 @@ footer.f .foot-tag{color:var(--yellow);font-weight:600}
 @keyframes skyFromLeft{ from{opacity:0;transform:translateX(-28px)} to{opacity:1;transform:none} }
 @keyframes skyPopIn{ from{opacity:0;transform:scale(.9)} to{opacity:1;transform:none} }
 
+/* Below-fold blocks are hidden by JS (js/sky-anim.js) until they scroll in,
+   so they slide in cleanly instead of flashing hidden-then-visible. Added by
+   script only — with no JS the class is never set and everything stays visible. */
+.sky-armed{ opacity:0 }
 .sky-in{ animation:skyRise .72s cubic-bezier(.22,.61,.36,1) both; animation-delay:var(--sky-d,0ms) }
 .sky-in--sm{ animation-name:skyRiseSm }
 .sky-in--left{ animation-name:skyFromLeft }
@@ -1123,7 +1127,8 @@ nav.svc .drop a,nav.svc .drop .subitem>a{white-space:nowrap}
   from{ transform:translateX(-100%) }
   to  { transform:translateX(0) }
 }
-.reviews-viewport:hover .reviews-track,
+/* Hover no longer pauses the marquee — the reviews keep moving under the cursor.
+   Focus (keyboard) still pauses so a focused card can be read. */
 .reviews-viewport:focus-within .reviews-track{ animation-play-state:paused }
 
 .reviews-track .review{
@@ -1337,3 +1342,9 @@ nav.svc>.item>a{font-size:.96rem;padding:26px 13px;letter-spacing:.005em}
 @media(min-width:941px) and (max-width:1240px){ nav.svc>.item>a{font-size:.9rem;padding:26px 10px} }
 @media(min-width:941px) and (max-width:1080px){ nav.svc>.item>a{font-size:.86rem;padding:26px 8px} }
 @media(max-width:940px){ nav.svc>.item>a{font-size:.98rem;padding:12px 6px} }
+
+/* Phone (tel:) and email (mailto:) links in the contact block read in brand
+   gold — the same gold used across the site. Only these two link types; the
+   website link, WhatsApp button and quick-links keep their styles. */
+.contact a[href^="tel:"],
+.contact a[href^="mailto:"]{ color:var(--yellow); border-bottom-color:rgba(230,180,90,.45) }

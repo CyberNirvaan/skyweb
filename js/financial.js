@@ -126,12 +126,21 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
+        e.target.classList.remove('reveal-armed');   // drop the hidden state as it reveals
         e.target.classList.add('reveal-in');
         io.unobserve(e.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-    targets.forEach(function (el) { io.observe(el); });
+    // Only animate blocks that start below the fold; hide those up front so they
+    // slide in cleanly. Blocks already on screen at load are left visible and
+    // untouched, so nothing flickers (hide-then-show) on load or on scroll-back.
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    targets.forEach(function (el) {
+      if (el.getBoundingClientRect().top < vh - 40) return;  // visible now: leave it
+      el.classList.add('reveal-armed');
+      io.observe(el);
+    });
   })();
 
   /* ---------- 5  Execution timeline progress ------------------------------ */

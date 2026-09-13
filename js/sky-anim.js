@@ -108,14 +108,23 @@
         var t = map.get(entry.target);
         if (!t) return;
         entry.target.style.setProperty('--sky-d', t.delay + 'ms');
+        entry.target.classList.remove('sky-armed');   // drop the hidden state as it reveals
         entry.target.classList.add('sky-in');
         if (t.variant) entry.target.classList.add(t.variant);
         io.unobserve(entry.target);          // one-shot: reveal, then leave alone
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
+    // Only animate blocks that start BELOW the fold. Anything already on
+    // screen at load is left visible and untouched, so nothing flickers
+    // (hide-then-show) on load or as you scroll back over it. Below-fold
+    // blocks are hidden up front, then slide in once — the first time they
+    // reach the viewport — which is why they never re-animate on scroll.
+    var vh = window.innerHeight || document.documentElement.clientHeight;
     targets.forEach(function (t) {
+      if (t.el.getBoundingClientRect().top < vh - 40) return;  // visible now: leave it
       map.set(t.el, t);
+      t.el.classList.add('sky-armed');
       io.observe(t.el);
     });
   }
