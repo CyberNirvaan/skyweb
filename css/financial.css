@@ -154,19 +154,6 @@ ul{margin:0;padding:0;list-style:none}
 
 .brand{display:flex;align-items:center;gap:clamp(10px,1.6vw,18px);flex:none}
 
-/* The back arrow is pulled out past the shell's left edge so it sits closer to
-   the window than to the logo — the same treatment, and the same negative
-   margin, the Company Setup header uses. */
-.brand__back{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:38px;height:38px;border-radius:50%;flex:none;
-  margin-left:clamp(-22px,-1.6vw,-14px);
-  border:2px solid var(--gold-mid);color:var(--gold-mid);
-  font-size:1.45rem;line-height:1;
-  transition:background .2s,color .2s,transform .2s;
-}
-.brand__back:hover{background:var(--gold-mid);color:var(--white);transform:translateX(-2px)}
-
 /* Logo and wordmark are one link to the section home, so the whole lockup is
    clickable rather than just the image. */
 .brand__lock{display:flex;align-items:center;gap:12px;flex:none}
@@ -1112,6 +1099,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
   .fin-reviews-viewport .fin-reviews-track[aria-hidden="true"]{display:none}
 }
 
-/* Phone (tel:) and email (mailto:) contact links in brand gold. */
+/* Phone, email and website contact links in brand gold. */
 .fin-contact a[href^="tel:"],
-.fin-contact a[href^="mailto:"]{ color:var(--gold); border-bottom-color:rgba(242,200,121,.45) }
+.fin-contact a[href^="mailto:"],
+.fin-contact a[href^="https://sky-corporateservices.com"]{ color:var(--gold); border-bottom-color:rgba(242,200,121,.45) }

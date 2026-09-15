@@ -126,18 +126,6 @@ nav.svc > .item > a { padding-left: 7px; padding-right: 7px; }
    Financial top bar — brought in line with the Company Setup bar.
    ========================================================================== */
 
-/* Back button: same diameter, glyph size and negative offset as .back-main. */
-.brand__back {
-  width: 50px;
-  height: 50px;
-  font-size: 2.1rem;
-  font-weight: 800;
-  margin-left: -11px;
-}
-@media (max-width: 940px) {
-  .brand__back { width: 42px; height: 42px; font-size: 1.7rem; margin-left: -10px; }
-}
-
 /* Call button: the Financial bar had none. Literal colours again, because
    financial.css does not define the --yellow/--charcoal tokens startup.css
    uses for this control. */
@@ -227,3 +215,13 @@ nav.svc > .item > a { padding-left: 7px; padding-right: 7px; }
   border-color: #D9A241;
 }
 
+
+/* ==========================================================================
+   Tagline under the wordmark.
+   Every page's bar now carries the company tagline in place of the section
+   name, so it takes the homepage tagline's italic to match the logo artwork.
+   ========================================================================== */
+.brand-lockup .bl-sub,
+.brand__sub {
+  font-style: italic;
+}

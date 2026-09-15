@@ -1170,6 +1170,7 @@ body.home::after{
 @media (max-height:760px){ .hero .hero-cta{ transform:translateY(-42px) } }
 @media (max-height:620px){ .hero .hero-cta{ transform:translateY(-22px) } }
 
-/* Phone (tel:) and email (mailto:) contact links in brand gold. */
+/* Phone, email and website contact links in brand gold. */
 .contact-list a[href^="tel:"],
-.contact-list a[href^="mailto:"]{ color:var(--gold); border-bottom-color:rgba(242,200,121,.45) }
+.contact-list a[href^="mailto:"],
+.contact-list a[href^="https://sky-corporateservices.com"]{ color:var(--gold); border-bottom-color:rgba(242,200,121,.45) }
