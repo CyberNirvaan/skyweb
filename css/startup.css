@@ -1475,3 +1475,26 @@ a.card.card--zone:hover::before{opacity:.88}
 a.card.card--zone h3,
 a.card.card--zone:hover h3{color:#fff}
 a.card.card--zone p{color:rgba(255,255,255,.9)}
+
+/* ============================================================================
+   About Us: Managing Director's photo beside the letter.
+   On desktop the photo sits to the left and stretches to the letter's height;
+   object-position keeps her (lower right of the original) in frame. Below
+   860px it stacks above the letter as a 3:4 portrait.
+   ========================================================================== */
+.md-feature{
+  display:grid;grid-template-columns:minmax(260px,340px) 1fr;
+  gap:clamp(24px,3.5vw,44px);align-items:stretch;
+  max-width:1140px;margin:0 auto;
+}
+.md-feature .md-letter{max-width:none;margin:0}
+.md-photo{
+  margin:0;position:relative;min-height:420px;overflow:hidden;
+  border-radius:18px;border:2.5px solid #E6B45A;
+  box-shadow:0 18px 44px rgba(26,26,26,.14);background:#061C6B;
+}
+.md-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 62%}
+@media(max-width:860px){
+  .md-feature{grid-template-columns:1fr}
+  .md-photo{width:100%;max-width:340px;margin:0 auto;aspect-ratio:3/4;min-height:0}
+}
