@@ -198,7 +198,7 @@
     // Slider positions, so the control reads in real facility brackets rather
     // than a raw number the visitor has to interpret.
     var BRACKETS = [
-      'Under AED 1M', 'AED 1M – 5M', 'AED 5M', 'AED 5M – 10M', 'AED 10M – 25M',
+      'AED 50K – 500K', 'AED 500K – 1M', 'AED 1M – 5M', 'AED 5M', 'AED 5M – 10M', 'AED 10M – 25M',
       'AED 25M – 50M', 'AED 50M – 100M', 'AED 100M – 250M', 'AED 250M – 500M',
       'AED 500M – 1B', 'Above AED 1B'
     ];
@@ -221,7 +221,7 @@
       var idx = Number(size && size.value) || 0;
       var urgent = timing && timing.value === 'Under 30 days';
       if (urgent) return 'Private funding / lending';
-      if (idx <= 2) return 'NBFI lending';
+      if (idx <= 3) return 'NBFI lending';
       return 'SME / business loan';
     }
 

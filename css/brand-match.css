@@ -225,3 +225,37 @@ nav.svc > .item > a { padding-left: 7px; padding-right: 7px; }
 .brand__sub {
   font-style: italic;
 }
+
+
+/* ==========================================================================
+   Financial top bar — logo and nav text at the Company Setup scale.
+
+   The Financial pages now use the same logo-mark.png as Company Setup (the
+   wider logo-oncolor.png rendered ~50% larger at the same height), and the nav
+   links take Company Setup's rendered size: 15.36px there = .96rem here, since
+   startup.css sits on a larger root. Buttons follow the same way.
+   ========================================================================== */
+.fin-nav a {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #2E2E2E;
+  padding-left: 7px;
+  padding-right: 7px;
+}
+.fin-nav .drop a,
+.fin-nav .sub a { font-size: 0.9rem; }
+.fin-header .btn { font-size: 0.82rem; padding: 12px 20px; }
+
+/* Just above the collapse point the full-size row runs out of room, so the
+   wordmark steps aside there — the same trade Company Setup makes at 1280px. */
+@media (max-width: 1365px) {
+  .brand__text { display: none; }
+}
+
+/* ==========================================================================
+   SME/ Corporate Bank Account — service card copy in black.
+   ========================================================================== */
+.feature-list--dark .feature p,
+.feature-list--dark .feature__meta span {
+  color: #000;
+}

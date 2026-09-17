@@ -1373,3 +1373,105 @@ nav.svc>.item>a{font-size:.96rem;padding:26px 13px;letter-spacing:.005em}
 }
 .sky-modal .offer-pill--modal .op-pct{width:56px;height:56px;font-size:1.02rem}
 .sky-modal .offer-pill--modal .op-tag{font-size:.54rem}
+
+/* ============================================================================
+   25% offer banner — a size down everywhere it appears (page hero + popup).
+   ========================================================================== */
+.offer-pill{gap:9px;padding:6px 16px 6px 6px;font-size:.82rem;margin-bottom:16px;
+  box-shadow:0 10px 22px rgba(230,180,90,.38)}
+.offer-pill .op-pct{width:50px;height:50px;font-size:.95rem;row-gap:2px}
+.offer-pill .op-tag{font-size:.48rem}
+@media(max-width:520px){
+  .offer-pill{font-size:.78rem;gap:8px;padding-right:13px}
+  .offer-pill .op-pct{width:46px;height:46px;font-size:.9rem}
+  .offer-pill .op-tag{font-size:.46rem}
+}
+.sky-modal .offer-pill--modal{padding:5px 13px 5px 5px;font-size:.8rem;margin-bottom:14px}
+.sky-modal .offer-pill--modal .op-pct{width:46px;height:46px;font-size:.9rem}
+.sky-modal .offer-pill--modal .op-tag{font-size:.46rem}
+
+/* ============================================================================
+   Company Setup home hero — heading and stat labels in bold.
+   Marcellus ships one weight, so font-weight alone changes nothing; a thin
+   stroke in the text colour thickens it, the same way the top-bar wordmark
+   is made bold. The stat labels are Manrope, which has a real 700.
+   ========================================================================== */
+.hero-bg.hero--home .badges span{font-weight:700}
+
+/* Terms / Privacy Policy links in the band, in place of the tagline */
+.foot-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(24px,4vw,52px);margin-left:auto}
+.foot-legal a{
+  position:relative;padding:4px 0;border:0;text-decoration:none;
+  color:#FFFFFF;font-size:.92rem;font-weight:500;letter-spacing:.01em;transition:color .2s;
+}
+.foot-legal a::after{
+  content:"";position:absolute;left:0;bottom:-1px;width:100%;height:1.5px;background:#E6B45A;
+  transform:scaleX(0);transform-origin:left;transition:transform .25s ease;
+}
+.foot-legal a:hover,.foot-legal a:focus-visible,.foot-legal a[aria-current="page"]{color:#F2C879}
+.foot-legal a:hover::after,.foot-legal a:focus-visible::after,.foot-legal a[aria-current="page"]::after{transform:scaleX(1)}
+@media(max-width:620px){ .foot-legal{margin-left:0} }
+
+/* ============================================================================
+   25% offer banner — larger type, same box.
+   The banner's width and height are pinned to the sizes it already had, so
+   the bigger text reflows inside it (the sentence wraps to two lines on
+   desktop, as it already did on phones and in the popup) instead of growing
+   the banner. The circles keep their existing diameters.
+   ========================================================================== */
+.offer-pill{height:62px;font-size:.9rem;line-height:1.25}
+.offer-pill:not(.offer-pill--modal){width:466px;max-width:100%}
+.offer-pill .op-pct{font-size:1.06rem}
+.offer-pill .op-tag{font-size:.54rem}
+@media(max-width:520px){
+  .offer-pill{height:58px;font-size:.85rem}
+  .offer-pill:not(.offer-pill--modal){width:auto}
+  .offer-pill .op-pct{font-size:.98rem}
+  .offer-pill .op-tag{font-size:.5rem}
+}
+.sky-modal .offer-pill--modal{height:56px;font-size:.86rem;line-height:1.25}
+.sky-modal .offer-pill--modal .op-pct{font-size:.98rem}
+.sky-modal .offer-pill--modal .op-tag{font-size:.5rem}
+
+
+/* Menu labels that are headings only (Free Zone, Mainland, Mainland's
+   emirates) no longer link anywhere, so they don't show a link cursor. */
+nav.svc a:not([href]){cursor:default}
+
+/* SKY Company Setup home hero heading: the site's plain body font (Manrope)
+   in bold, instead of the decorative Marcellus display face. Manrope ships a
+   real 700, so no text-stroke is needed. Colour and size are unchanged. */
+.hero-bg.hero--home .brandname{font-family:var(--font);font-weight:700;letter-spacing:-.01em;-webkit-text-stroke:0}
+
+/* Company Setup menu: Mainland's Dubai, Sharjah and Ajman in bold, matching
+   the weight of Free Zone's emirate labels. The flyout carries its own
+   fly-mainland class so the rule does not depend on the links. */
+nav.svc .drop .fly-mainland > a{font-weight:700}
+
+/* Two-column block nested one level inside .wrap on a blue band (the Hamriyah
+   About section). The existing blue-band text rules only cover .wrap.two-col,
+   so this layout kept dark body text on blue. !important is needed on the
+   paragraphs because they carry an inline grey colour. */
+.alt > .wrap > .two-col > div > h3{color:#fff}
+.alt > .wrap > .two-col > div > p{color:var(--blue-pale) !important}
+.alt > .wrap > .two-col > div > .checks li{color:var(--blue-pale)}
+.alt > .wrap > .two-col > div > .checks li::before{color:var(--blue-bright)}
+
+/* ============================================================================
+   Company Setup page: free zone cards carry their zone's photo.
+   The photo is set inline on each card; a dark blue tint sits over it so the
+   white text stays readable, lifting slightly on hover.
+   ========================================================================== */
+a.card.card--zone{
+  position:relative;isolation:isolate;overflow:hidden;min-height:190px;
+  background-color:#061C6B;background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+a.card.card--zone::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,16,48,.86) 0%,rgba(4,16,48,.66) 55%,rgba(4,16,48,.5) 100%);
+  transition:opacity .3s;
+}
+a.card.card--zone:hover::before{opacity:.88}
+a.card.card--zone h3,
+a.card.card--zone:hover h3{color:#fff}
+a.card.card--zone p{color:rgba(255,255,255,.9)}

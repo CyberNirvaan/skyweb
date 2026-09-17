@@ -124,7 +124,7 @@ window.SkySuccess = (function () {
     var isError = opts.variant === 'error' || /could not send/i.test(opts.title || '');
 
     el.querySelector('.sky-ok__title').textContent =
-      opts.title || 'Your Quote was sent to our team';
+      opts.title || 'Thank you for your enquiry';
     el.querySelector('.sky-ok__msg').textContent =
       opts.message || 'Our Team Will Get In Touch You Shortly';
 

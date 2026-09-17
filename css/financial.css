@@ -1103,3 +1103,17 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
 .fin-contact a[href^="tel:"],
 .fin-contact a[href^="mailto:"],
 .fin-contact a[href^="https://sky-corporateservices.com"]{ color:var(--gold); border-bottom-color:rgba(242,200,121,.45) }
+
+/* Terms / Privacy Policy links in the band, in place of the tagline */
+.foot-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(24px,4vw,52px);margin-left:auto}
+.foot-legal a{
+  position:relative;padding:4px 0;border:0;text-decoration:none;
+  color:#FFFFFF;font-size:.92rem;font-weight:500;letter-spacing:.01em;transition:color .2s;
+}
+.foot-legal a::after{
+  content:"";position:absolute;left:0;bottom:-1px;width:100%;height:1.5px;background:#E6B45A;
+  transform:scaleX(0);transform-origin:left;transition:transform .25s ease;
+}
+.foot-legal a:hover,.foot-legal a:focus-visible,.foot-legal a[aria-current="page"]{color:#F2C879}
+.foot-legal a:hover::after,.foot-legal a:focus-visible::after,.foot-legal a[aria-current="page"]::after{transform:scaleX(1)}
+@media (max-width:620px){ .foot-legal{margin-left:0} }
