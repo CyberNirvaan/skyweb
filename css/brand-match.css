@@ -259,3 +259,21 @@ nav.svc > .item > a { padding-left: 7px; padding-right: 7px; }
 .feature-list--dark .feature__meta span {
   color: #000;
 }
+
+/* --- Bigger logo mark, identical bar height -------------------------------
+   Same treatment as the homepage bar (css/style.css): the artwork sits inside
+   ~20%/25% of vertical padding in the PNG, so the box is scaled up rather than
+   made taller. Layout is untouched, so header.top keeps --hdr-h and the
+   Financial bar keeps its min-height. */
+header.top img.logo,
+.brand__logo{ transform:scale(1.28); transform-origin:center }
+
+/* The scaled mark is ~13px wider on each side, which eats the gap to the
+   wordmark. Widen it back so the lockup keeps its old breathing room. The
+   wordmark is hidden below 1280px, so this only applies where there is room
+   for it anyway. */
+.brand-lock,
+.brand__lock { gap: 24px; }
+
+/* The logo ships with a transparent ground (images/logo-mark-clear.png), so the
+   enlarged mark sits straight on the bar with no white block behind it. */

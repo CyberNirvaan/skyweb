@@ -1213,3 +1213,19 @@ body.home::after{
 .card-panel.legal-doc a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
 .card-panel.legal-doc a:hover{color:#fff}
 .legal-contact{display:grid;gap:6px;margin-top:12px;color:var(--mist)}
+
+/* --- Logo: same size as every other page's bar, same bar height -----------
+   The mark is now sized exactly as it is on the Company Setup and Financial
+   bars — an 82px image scaled to 1.28 — and the padding that the old 92px box
+   provided is put back as margin, so the bar keeps its height to the pixel.
+   The image itself carries a transparent ground (images/logo-clear.png), so
+   the mark sits straight on the bar with no white block behind it.
+   No hover movement: the logo is a link, not something that should animate. */
+.logo-link img{
+  height:82px; margin:5px 0;
+  transform:scale(1.28); transform-origin:center;
+  transition:none;
+}
+.logo-link:hover img{ transform:scale(1.28) }
+@media (max-width:720px){ .logo-link img{ height:66px; margin:2px 0 } }
+@media (max-width:420px){ .logo-link img{ height:56px; margin:2px 0 } }
