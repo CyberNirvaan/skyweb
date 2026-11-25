@@ -46,6 +46,10 @@
 .socials .soc--youtube  svg { fill: #FF0000; }
 .socials .soc--facebook svg { fill: #1877F2; }
 .socials .soc--linkedin svg { fill: #0A66C2; }
+/* TikTok has no rule here. Its mark is three stacked copies of the note — a
+   cyan and a red offset behind a black one — so the colours are fill
+   attributes on the paths inside its own <svg>, not something CSS sets. This
+   is the light-background lockup, which is what the shared white disc needs. */
 /* Instagram's mark is a gradient defined inside its own <svg>. No fill rule
    here on purpose, so the path's own fill="url(#skyIgGrad)" is what applies. */
 
