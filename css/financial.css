@@ -513,7 +513,7 @@ input[type=range]::-moz-range-thumb{
 .quick-links .ql-group > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px}
 .quick-links .ql-group > summary::-webkit-details-marker{display:none}
 .quick-links .ql-group > summary::after{
-  content:;width:0;height:0;flex:none;
+  content:"";width:0;height:0;flex:none;
   border-left:5px solid transparent;border-right:5px solid transparent;
   border-top:6px solid var(--gold);
   transition:transform .22s ease;
@@ -1117,3 +1117,12 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
 .foot-legal a:hover,.foot-legal a:focus-visible,.foot-legal a[aria-current="page"]{color:#F2C879}
 .foot-legal a:hover::after,.foot-legal a:focus-visible::after,.foot-legal a[aria-current="page"]::after{transform:scaleX(1)}
 @media (max-width:620px){ .foot-legal{margin-left:0} }
+
+/* Nested quick-links group — Short-Term Funding sits inside Core Services so
+   the footer mirrors the header nav. It inherits the caret and open/close
+   behaviour from .ql-group; these rules only match it to the smaller type of
+   the sub-links it sits among, and step the indent in one more level. */
+.quick-links .ql-group--nested > summary{padding:6px 0;font-size:.92rem;color:var(--mist)}
+.quick-links .ql-group--nested[open] > summary{color:var(--gold)}
+.quick-links .ql-group--nested > summary::after{border-top-width:5px;border-left-width:4px;border-right-width:4px}
+.quick-links .ql-group--nested[open] > .ql-sub{margin:0 0 4px;padding-left:14px}

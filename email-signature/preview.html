@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signature Icon Row</title>
+<style>
+  :root{
+    --bg:#f4f7fb; --card:#ffffff; --ink:#0a1a2f; --muted:#5a6e86;
+    --line:#dce5f0; --navy:#0e2949; --gold:#b87a20; --warn-bg:#fff8e8; --warn-line:#e8cd92;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --bg:#0a1420; --card:#101e30; --ink:#e8eef7; --muted:#9fb3cc;
+      --line:#1e3350; --navy:#c9d9ec; --gold:#f2c879; --warn-bg:#2a2112; --warn-line:#5c4717;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0a1420; --card:#101e30; --ink:#e8eef7; --muted:#9fb3cc;
+    --line:#1e3350; --navy:#c9d9ec; --gold:#f2c879; --warn-bg:#2a2112; --warn-line:#5c4717;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding:32px 16px;
+  }
+  .wrap{max-width:780px;margin:0 auto}
+  h1{font-size:1.45rem;margin:0 0 6px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 26px;font-size:.95rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:20px}
+  h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);margin:0 0 14px;font-weight:700}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:10px;padding:14px 16px;margin-bottom:22px;font-size:.92rem}
+  .warn b{color:var(--gold)}
+  /* The signature mock renders in Arial to match how Gmail will show it. */
+  .sig{font-family:Arial,Helvetica,sans-serif;font-size:small;line-height:1.5;color:#000;background:#fff;
+       border:1px solid var(--line);border-radius:8px;padding:18px}
+  .logo-stub{width:420px;max-width:100%;height:56px;border:1px dashed #b9c6d8;border-radius:4px;
+       display:flex;align-items:center;justify-content:center;color:#8899ad;font-size:12px;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fafcff}
+  .disc{font-size:7pt;line-height:1.07;color:#afabab}
+  .row-label{font-size:11px;color:#2E6BB0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+       margin:0 0 4px;font-weight:600;letter-spacing:.04em}
+  button{font:600 .9rem/1 inherit;padding:10px 16px;border-radius:8px;border:1px solid var(--line);
+       background:var(--navy);color:var(--card);cursor:pointer}
+  button:hover{opacity:.9}
+  .ok{color:#2e7d32;font-size:.88rem;margin-left:10px}
+  code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.86em}
+  ol{margin:0;padding-left:20px} li{margin-bottom:7px}
+  @media (max-width:520px){ body{padding:20px 12px} .logo-stub{width:100%} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Social icon row for the Gmail signatures</h1>
+  <p class="sub">Sits between the logo and the disclaimer, in both Kussum's and Nirvaan's signature.</p>
+
+  <div class="warn">
+    <b>Upload the icons first.</b> The row points at
+    <code>sky-corporateservices.com/images/social/</code>, which doesn't exist on the live site yet.
+    Publish <code>website/images/social/</code> (5 PNGs) before pasting this into Gmail, or the
+    icons arrive as broken boxes in every email.
+  </div>
+
+  <div class="card">
+    <h2>How it will look</h2>
+    <div class="sig">
+      <p style="margin:0"><b>Nirvaan Yadav</b> - Operations Manager</p>
+      <p style="margin:0">Mob. : +971 52 515 7477 / +971 55 835 3283</p>
+      <p style="margin:0">Tel No. : +971 6 701 1555</p>
+      <p style="margin:0 0 12px">info@sky-corporateservices.com | www.sky-corporateservices.com</p>
+
+      <div class="logo-stub">your existing logo — unchanged</div>
+
+      <p class="row-label" style="margin-top:14px">&darr; new row</p>
+      <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 0 10px 0">
+        <tr>
+          <td style="padding:0 9px 0 0;line-height:0"><a href="https://www.linkedin.com/in/sky-corporate-services" target="_blank" rel="noopener"><img src="../images/social/linkedin.png" width="24" height="24" alt="LinkedIn" style="display:block;border:0"></a></td>
+          <td style="padding:0 9px 0 0;line-height:0"><a href="https://www.instagram.com/sky_corporate_services" target="_blank" rel="noopener"><img src="../images/social/instagram.png" width="24" height="24" alt="Instagram" style="display:block;border:0"></a></td>
+          <td style="padding:0 9px 0 0;line-height:0"><a href="https://www.facebook.com/profile.php?id=61595252296738" target="_blank" rel="noopener"><img src="../images/social/facebook.png" width="24" height="24" alt="Facebook" style="display:block;border:0"></a></td>
+          <td style="padding:0 9px 0 0;line-height:0"><a href="https://youtube.com/@sky_corporate_services" target="_blank" rel="noopener"><img src="../images/social/youtube.png" width="24" height="24" alt="YouTube" style="display:block;border:0"></a></td>
+          <td style="padding:0;line-height:0"><a href="https://www.tiktok.com/@sky.corporate.services" target="_blank" rel="noopener"><img src="../images/social/tiktok.png" width="24" height="24" alt="TikTok" style="display:block;border:0"></a></td>
+        </tr>
+      </table>
+
+      <p class="disc" style="margin:0"><u>Important Disclaimer:</u> This email and any files transmitted
+      with it are confidential and intended solely for the use of the individual or entity to whom they
+      are addressed. If you have received this email in error, please notify us immediately and delete
+      the message from your system. SKY Corporate Services Reserves the right to monitor all transactions
+      through its network and is not responsible for any damage caused by a virus or alteration of this
+      email.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Paste it yourself</h2>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:.93rem">
+      Copies the icon row as rich content. In Gmail: Settings &rarr; See all settings &rarr; General &rarr;
+      Signature, click into the signature, put the cursor on the empty line between the logo and
+      &ldquo;Important Disclaimer&rdquo;, and paste.
+    </p>
+    <button id="copy">Copy icon row</button><span class="ok" id="done" hidden>Copied</span>
+  </div>
+
+  <div class="card">
+    <h2>Order of operations</h2>
+    <ol>
+      <li>Upload <code>website/images/social/*.png</code> to the live site.</li>
+      <li>Check <code>sky-corporateservices.com/images/social/linkedin.png</code> loads in a browser.</li>
+      <li>Paste the row into Kussum's signature and Nirvaan's signature.</li>
+      <li>Send one test mail to an outside address and confirm the icons render.</li>
+    </ol>
+  </div>
+
+</div>
+
+<script>
+  // Copies the LIVE-URL version, not the relative paths this preview uses.
+  const LIVE = 'https://sky-corporateservices.com/images/social/';
+  document.getElementById('copy').addEventListener('click', async () => {
+    const src = document.querySelector('.sig table').outerHTML.replace(/\.\.\/images\/social\//g, LIVE);
+    try {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([src], {type:'text/html'}),
+        'text/plain': new Blob([src], {type:'text/plain'})
+      })]);
+    } catch (e) {
+      await navigator.clipboard.writeText(src);
+    }
+    const ok = document.getElementById('done');
+    ok.hidden = false;
+    setTimeout(() => ok.hidden = true, 2200);
+  });
+</script>
+</body>
+</html>
