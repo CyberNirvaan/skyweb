@@ -94,22 +94,43 @@
   </div>
 
   <div class="card">
-    <h2>Paste it yourself</h2>
+    <h2>Step 1 &mdash; copy the row</h2>
     <p style="margin:0 0 14px;color:var(--muted);font-size:.93rem">
-      Copies the icon row as rich content. In Gmail: Settings &rarr; See all settings &rarr; General &rarr;
-      Signature, click into the signature, put the cursor on the empty line between the logo and
-      &ldquo;Important Disclaimer&rdquo;, and paste.
+      Copies as rich content with the live image URLs already substituted in, so it pastes
+      into Gmail as real icons rather than as code.
     </p>
     <button id="copy">Copy icon row</button><span class="ok" id="done" hidden>Copied</span>
   </div>
 
   <div class="card">
+    <h2>Step 2 &mdash; paste into each signature</h2>
+    <ol>
+      <li>In Gmail, open the gear icon &rarr; <b>See all settings</b> &rarr; <b>General</b> tab.</li>
+      <li>Scroll to <b>Signature</b>. Both signatures are listed down the left &mdash; do them one at a time.</li>
+      <li>Click into the signature body. Put the cursor on the <b>empty line between the logo image and
+          &ldquo;Important Disclaimer&rdquo;</b>. If there's no blank line there, click at the very start of
+          &ldquo;Important&rdquo; and press Enter once, then move the cursor up onto the new line.</li>
+      <li>Paste with <b>Ctrl+V</b> &mdash; the plain one. The five icons should appear straight away.
+          Don't use Ctrl+Shift+V here: that pastes as plain text and strips the images out.</li>
+      <li>Repeat for the second signature.</li>
+      <li>Scroll to the very bottom of the Settings page and click <b>Save Changes</b>. Gmail discards
+          signature edits if you navigate away without this.</li>
+    </ol>
+    <p style="margin:14px 0 0;color:var(--muted);font-size:.9rem">
+      <b>On Kussum's signature:</b> I could only read Nirvaan's, so I don't know whether hers carries the
+      same logo and disclaimer. If it has no logo, put the row directly under the contact lines instead.
+    </p>
+  </div>
+
+  <div class="card">
     <h2>Order of operations</h2>
     <ol>
-      <li>Upload <code>website/images/social/*.png</code> to the live site.</li>
-      <li>Check <code>sky-corporateservices.com/images/social/linkedin.png</code> loads in a browser.</li>
-      <li>Paste the row into Kussum's signature and Nirvaan's signature.</li>
-      <li>Send one test mail to an outside address and confirm the icons render.</li>
+      <li>Upload <code>website/images/social/</code> (5 PNG files) to the live site.</li>
+      <li>Confirm <code>sky-corporateservices.com/images/social/linkedin.png</code> opens in a browser.
+          Don't skip this &mdash; it's the one thing that breaks silently.</li>
+      <li>Paste the row into both signatures and save.</li>
+      <li>Send a test mail to an address outside the company and check the icons render and the
+          links go to the right profiles.</li>
     </ol>
   </div>
 
