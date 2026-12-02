@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Free Zones index — blue page theme
+   Scoped to body.fz-blue so it only affects services/freezones.html.
+   Colours come from the logo-blue scale already defined in startup.css
+   (--blue-deep / --blue-mid / --blue-bright / --blue-pale).
+   ========================================================================== */
+
+body.fz-blue{
+  background:linear-gradient(180deg,#08268F 0%,#06205C 45%,#041A63 100%);
+  background-attachment:fixed;
+}
+
+/* Every band sits on the page gradient instead of its own colour, so the
+   whole page reads as one continuous blue. */
+body.fz-blue section,
+body.fz-blue section.alt{ background:transparent }
+
+/* Page title block that replaces the old photo hero. */
+body.fz-blue .fz-pagehead{ padding-top:calc(var(--hdr-h) + 46px); padding-bottom:10px }
+body.fz-blue .fz-pagehead .crumb{ color:var(--blue-pale) }
+body.fz-blue .fz-pagehead .crumb a{ color:var(--blue-pale) }
+body.fz-blue .fz-pagehead .kicker{ color:var(--blue-bright) }
+body.fz-blue .fz-pagehead h1{
+  color:#fff; font-family:var(--disp);
+  font-size:clamp(2rem,4.6vw,3.2rem); line-height:1.12; margin-top:8px;
+}
+body.fz-blue .fz-pagehead p.sub{ color:var(--blue-pale); max-width:70ch; margin-top:14px }
+
+/* Group headings per emirate. */
+body.fz-blue .fz-group-head .kicker{ color:var(--blue-bright) }
+body.fz-blue .fz-group-head h2{ color:#fff }
+
+/* Tiles: lift the border onto the blue ground and deepen the hover scrim. */
+body.fz-blue .fz-tile{ border-color:rgba(91,140,255,.38) }
+body.fz-blue .fz-tile:hover{ border-color:var(--blue-bright); box-shadow:0 24px 48px rgba(3,18,63,.55) }
+body.fz-blue .fz-tile__desc{ color:var(--blue-pale) }
+
+/* Closing contact band: blue rather than charcoal. */
+body.fz-blue .contact{ background:linear-gradient(180deg,#041A63,#03123F); color:var(--blue-pale) }
+body.fz-blue .contact .rows b{ color:var(--blue-bright) }
+body.fz-blue .contact .ql-title{ color:#fff }
+body.fz-blue footer.f{ background:#020C2B; color:#8FA6DD }
