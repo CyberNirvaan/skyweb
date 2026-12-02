@@ -1,0 +1,6 @@
+# Cloudflare static-asset redirects (one rule per line: source destination status)
+
+# Ajman Media City Free Zone was removed from the site (Dec 2026).
+# Send old links and search results to the Ajman free zones listing instead of a 404.
+/services/fz-ajman-mediacity.html  /services/freezones.html#ajman  301
+/services/fz-ajman-mediacity       /services/freezones.html#ajman  301

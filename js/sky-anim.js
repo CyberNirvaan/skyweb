@@ -1,7 +1,17 @@
-/* Slide the "Let's Talk" hero form in from the right.
-   Runs on load and again whenever the form scrolls back into view, so the
-   animation is actually seen rather than finishing before the page settles.
-   If this script does not run, the form simply displays normally. */
+/* ==========================================================================
+   SKY Company Setup pages — motion.
+
+   1. Hero form slide-in.
+   2. Smooth scrolling (Lenis, self-hosted in js/vendor/lenis.min.js).
+   3. Ordered scroll reveal.
+
+   Fail-safe throughout: if this file never runs, every page renders as plain
+   static HTML. The only thing hidden before this script runs is section
+   content, and the inline snippet in each page's <head> un-hides it on its
+   own after 2.5 s if this script never arrives.
+   ========================================================================== */
+
+/* ---- 1. Slide the "Let's Talk" hero form in from the right -------------- */
 (function () {
   'use strict';
 
@@ -11,127 +21,271 @@
 
     function play(el) {
       el.classList.remove('sky-slide');
-      // force a reflow so re-adding the class restarts the animation
-      void el.offsetWidth;
+      void el.offsetWidth;            // reflow so re-adding restarts the animation
       el.classList.add('sky-slide');
     }
 
     if (!('IntersectionObserver' in window)) {
-      // old browsers: just play once
       Array.prototype.forEach.call(forms, play);
       return;
     }
 
-    // One-shot: slide the form in the first time it scrolls into view, then
-    // stop observing so it does not replay (and glitch) on later scrolls.
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          play(entry.target);
-          io.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) { play(entry.target); io.unobserve(entry.target); }
       });
     }, { threshold: 0.25 });
 
     Array.prototype.forEach.call(forms, function (f) { io.observe(f); });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 
-/* ------------------------------------------------------------------
-   Scroll reveal.
 
-   Blocks lift into place the first time they scroll into view. Note the
-   direction of this: the CSS resting state is the normal, visible one,
-   and the keyframe is what starts from hidden. So if this script never
-   runs -- old browser, blocked JS, an error above -- every section just
-   renders as it always did. Nothing depends on JS to become visible.
-
-   Items inside a grid or list are staggered a little so a row arrives as
-   a sweep rather than all at once.
-   ------------------------------------------------------------------ */
+/* ---- 2. Smooth scrolling ------------------------------------------------
+   Wheel and trackpad scrolling glide to a stop instead of jumping in steps,
+   and in-page links (#contact, #services...) ease to their target, landing
+   below the sticky header. Touch scrolling is left native on phones and
+   tablets: their own momentum already feels right, and replacing it costs
+   battery and responsiveness.
+   ------------------------------------------------------------------------ */
 (function () {
   'use strict';
 
-  // group selector -> per-child stagger in ms, and the variant class to use
-  var GROUPS = [
-    { sel: '.grid > .card, .grid > a.card', step: 80,  variant: '' },
-    { sel: '.steps > .step',                step: 90,  variant: '' },
-    { sel: '.stepflow > li',                step: 90,  variant: 'sky-in--left' },
-    { sel: '.numgrid > .numitem',           step: 90,  variant: '' },
-    { sel: '.checks > li',                  step: 55,  variant: 'sky-in--left' }
+  if (typeof window.Lenis !== 'function') return;   // vendor file missing: native scroll
+
+  var lenis = new window.Lenis({
+    lerp: 0.09,               // lower = longer, silkier glide
+    smoothWheel: true,
+    wheelMultiplier: 1,
+    autoRaf: true,
+    anchors: false,           // handled below, so links to this page's own URL work too
+    allowNestedScroll: true,  // the mobile menu and quote form scroll on their own
+    prevent: function (node) {
+      return !!(node && node.closest && node.closest('.sky-modal, nav.svc'));
+    }
+  });
+  window.skyLenis = lenis;
+
+  // No offset is added here: Lenis honours each section's CSS scroll-margin-top
+  // (120px, or 170px under a section nav — see startup.css), which already
+  // clears the sticky header. Adding the header height again overshoots.
+
+  // In-page links: "#contact" and also "company-startup.html#contact" when
+  // already on company-startup.html.
+  document.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var a = ev.target.closest && ev.target.closest('a[href*="#"]');
+    if (!a || a.target === '_blank') return;
+
+    var url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
+    if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash || url.hash === '#') return;
+
+    var target;
+    try { target = document.querySelector(decodeURIComponent(url.hash)); } catch (_) { return; }
+    if (!target) return;
+
+    ev.preventDefault();
+    var nav = document.getElementById('nav');
+    if (nav) nav.classList.remove('open');          // close the mobile menu first
+    lenis.scrollTo(target, { duration: 1.15 });
+    if (history.pushState) history.pushState(null, '', url.hash);
+  });
+
+  // The quote pop-up locks the page by setting body overflow:hidden. Pause the
+  // smooth scroller with it, otherwise the page keeps gliding underneath.
+  var bodyLock = new MutationObserver(function () {
+    if (document.body.style.overflow === 'hidden') lenis.stop();
+    else lenis.start();
+  });
+  bodyLock.observe(document.body, { attributes: true, attributeFilter: ['style'] });
+})();
+
+
+/* ---- 3. Ordered scroll reveal -------------------------------------------
+   Every block in a section's content lifts into place the first time it
+   scrolls into view, strictly in reading order: heading, then intro text,
+   then cards one after another. Containers such as grids, step lists and
+   FAQs are broken into their children so a row arrives as a sweep.
+
+   Ordering is enforced by a single queue rather than by fixed per-element
+   delays, so a card that scrolls in alone appears immediately, while a batch
+   that arrives together plays in sequence.
+   ------------------------------------------------------------------------ */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  function release() { root.classList.remove('sky-pending'); }
+
+  if (!('IntersectionObserver' in window)) { release(); return; }
+
+  // Elements whose CHILDREN animate individually (instead of the element as one block).
+  var CONTAINERS = [
+    '.sec-head', '.fz-group-head', '.two-col', '.two-col > div',
+    '.grid', '.fz-tiles', '.steps', '.stepflow', '.numgrid',
+    '.proclist', '.faq', 'ul.checks', '.rows'
+  ].join(',');
+
+  // Animation style per element; first match wins. Default is a lift.
+  var VARIANTS = [
+    { sel: '.checks > li, .stepflow > li, .proclist > li', cls: 'sky-in--left', gap: 60 },
+    { sel: '.kicker, .sec-head > p, .wrap > p, .two-col p, .tablewrap, .qband', cls: 'sky-in--sm', gap: 70 },
+    { sel: '.numitem, .step', cls: 'sky-in--pop', gap: 90 },
+    { sel: '*', cls: '', gap: 85 }
   ];
 
-  // single blocks, no stagger
-  var SINGLES = [
-    { sel: '.sec-head',           variant: '' },
-    { sel: '.qband',              variant: 'sky-in--sm' },
-    { sel: 'section > .wrap > p', variant: 'sky-in--sm' },
-    { sel: '.tablewrap',          variant: 'sky-in--sm' }
-  ];
+  var SKIP = 'script, style, template, [aria-hidden="true"], .sky-modal';
+
+  function variantFor(el) {
+    for (var i = 0; i < VARIANTS.length; i++) if (el.matches(VARIANTS[i].sel)) return VARIANTS[i];
+    return VARIANTS[VARIANTS.length - 1];
+  }
+
+  function collect(el, out, depth) {
+    if (depth > 4 || el.nodeType !== 1 || el.matches(SKIP)) return;
+    if (el.matches(CONTAINERS)) {
+      Array.prototype.forEach.call(el.children, function (c) { collect(c, out, depth + 1); });
+    } else {
+      out.push(el);
+    }
+  }
 
   function init() {
-    if (!('IntersectionObserver' in window)) return;   // no observer: leave as-is
-
-    var reduce = false; /* always animate — reduced-motion preference intentionally overridden */
-    if (reduce) return;
-
     var targets = [];
-
-    GROUPS.forEach(function (g) {
-      // stagger restarts inside each container, not across the whole page
-      Array.prototype.forEach.call(document.querySelectorAll(g.sel), function (el) {
-        var parent = el.parentNode;
-        if (!parent.__skyIdx) { parent.__skyIdx = 0; }
-        var i = parent.__skyIdx++;
-        targets.push({ el: el, delay: i * g.step, variant: g.variant });
-      });
+    var sections = document.querySelectorAll('body section:not(.hero-bg)');
+    Array.prototype.forEach.call(sections, function (sec) {
+      if (sec.closest('.sky-modal, header')) return;
+      var wrap = sec.querySelector(':scope > .wrap');
+      if (!wrap) return;
+      Array.prototype.forEach.call(wrap.children, function (c) { collect(c, targets, 0); });
     });
 
-    SINGLES.forEach(function (s) {
-      Array.prototype.forEach.call(document.querySelectorAll(s.sel), function (el) {
-        targets.push({ el: el, delay: 0, variant: s.variant });
-      });
+    if (!targets.length) { release(); return; }
+
+    var meta = new WeakMap();
+    targets.forEach(function (el) {
+      meta.set(el, variantFor(el));
+      el.classList.add('sky-armed');          // hidden until its turn
     });
 
-    if (!targets.length) return;
+    // Content can be visible now: armed blocks are hidden by .sky-armed, the
+    // rest of each section (backgrounds, decorations) shows straight away.
+    release();
 
-    var map = new WeakMap();
+    // ---- the ordered queue ----
+    var pending = [];
+    var lastAt = 0;                            // when the previous block started
+    var MAX_WAIT = 650;                        // never make a block wait longer than this
+
+    // On first load, let the hero's own entrance play before content follows.
+    var hero = document.querySelector('.hero-bg');
+    if (hero && hero.getBoundingClientRect().bottom > 0) lastAt = performance.now() + 380;
+
+    var scheduled = false;
+    function flush() {
+      scheduled = false;
+      pending = pending.filter(function (el) { return meta.has(el); });  // swept meanwhile
+      if (!pending.length) return;
+
+      pending.sort(function (a, b) {
+        return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+      });
+
+      var now = performance.now();
+      var start = Math.max(now, lastAt);
+      var gaps = pending.map(function (el) { return meta.get(el).gap; });
+      var total = gaps.reduce(function (s, g) { return s + g; }, 0) - gaps[gaps.length - 1];
+
+      // A fast scroll can deliver a dozen blocks at once. Compress the spacing
+      // so the last one still arrives promptly instead of trickling in.
+      var budget = Math.max(0, MAX_WAIT - (start - now));
+      var scale = total > budget && total > 0 ? budget / total : 1;
+
+      var t = start;
+      pending.forEach(function (el, i) {
+        var m = meta.get(el);
+        el.style.setProperty('--sky-d', Math.round(t - now) + 'ms');
+        el.classList.add('sky-in');
+        if (m.cls) el.classList.add(m.cls);
+        el.classList.remove('sky-armed');
+        t += gaps[i] * scale;
+        lastAt = t;                            // the next batch starts one gap after this block
+      });
+      pending = [];
+    }
+
+    // A fast flick, a scrollbar drag or the End key can carry a small block
+    // through the viewport between two frames, so the observer never sees it.
+    // Anything already scrolled past is shown at once (it is off-screen, so
+    // there is nothing to animate) — otherwise scrolling back up would find
+    // holes where headings or list items should be.
+    //
+    // Two more edge cases are caught here too:
+    //  - a block straddling the top edge (mostly scrolled past) counts as passed;
+    //  - at the very bottom of the page, blocks in view are queued directly,
+    //    since the observer's bottom margin can never reach the last few lines.
+    var remaining = targets.slice();
+    function sweepPassed() {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var atBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 2;
+      remaining = remaining.filter(function (el) {
+        if (!meta.has(el) || !el.classList.contains('sky-armed')) return false;  // done
+        if (pending.indexOf(el) > -1) return true;                       // queued already
+        var r = el.getBoundingClientRect();
+        if (r.top < 0) {                                                 // passed: show now
+          io.unobserve(el);
+          el.classList.remove('sky-armed');
+          meta.delete(el);
+          return false;
+        }
+        if (atBottom && r.top < vh) {                                    // last lines: play
+          io.unobserve(el);
+          pending.push(el);
+        }
+        return true;
+      });
+      if (!remaining.length) window.removeEventListener('scroll', onScroll);
+    }
+
+    var sweepQueued = false;
+    function onScroll() {
+      if (sweepQueued) return;
+      sweepQueued = true;
+      requestAnimationFrame(function () {
+        sweepQueued = false;
+        sweepPassed();
+        if (pending.length && !scheduled) { scheduled = true; requestAnimationFrame(flush); }
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        var t = map.get(entry.target);
-        if (!t) return;
-        entry.target.style.setProperty('--sky-d', t.delay + 'ms');
-        entry.target.classList.remove('sky-armed');   // drop the hidden state as it reveals
-        entry.target.classList.add('sky-in');
-        if (t.variant) entry.target.classList.add(t.variant);
-        io.unobserve(entry.target);          // one-shot: reveal, then leave alone
+        io.unobserve(entry.target);
+        pending.push(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      sweepPassed();
+      if (pending.length && !scheduled) { scheduled = true; requestAnimationFrame(flush); }
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
 
-    // Only animate blocks that start BELOW the fold. Anything already on
-    // screen at load is left visible and untouched, so nothing flickers
-    // (hide-then-show) on load or as you scroll back over it. Below-fold
-    // blocks are hidden up front, then slide in once — the first time they
-    // reach the viewport — which is why they never re-animate on scroll.
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    targets.forEach(function (t) {
-      if (t.el.getBoundingClientRect().top < vh - 40) return;  // visible now: leave it
-      map.set(t.el, t);
-      t.el.classList.add('sky-armed');
-      io.observe(t.el);
+    targets.forEach(function (el) { io.observe(el); });
+
+    // Clean up after each block finishes, so hover transforms on cards
+    // aren't fighting a finished keyframe.
+    document.addEventListener('animationend', function (ev) {
+      var el = ev.target;                    // animationend bubbles: only act on our own blocks
+      if (!meta.has(el) || !el.classList.contains('sky-in')) return;
+      el.classList.remove('sky-in', 'sky-in--sm', 'sky-in--left', 'sky-in--pop');
+      el.style.removeProperty('--sky-d');
+      meta.delete(el);
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

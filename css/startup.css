@@ -411,6 +411,25 @@ footer.f .foot-tag{color:var(--yellow);font-weight:600}
 .sky-in--left{ animation-name:skyFromLeft }
 .sky-in--pop{ animation-name:skyPopIn; animation-duration:.5s }
 
+/* Until js/sky-anim.js has decided what animates, section content stays
+   hidden, so nothing flashes visible and then snaps to hidden on load. Set by
+   an inline snippet in each page's <head>; the script clears it as soon as it
+   runs, and the snippet clears it on its own after 2.5 s regardless. The hero
+   is never hidden. */
+html.sky-pending body section:not(.hero-bg) > .wrap{ visibility:hidden }
+
+/* --- Smooth scrolling (Lenis, js/vendor/lenis.min.js) --- */
+html.lenis, html.lenis body{ height:auto }
+/* Once Lenis is running it does all the smoothing itself. CSS smooth scrolling
+   must be off the whole time, not just mid-glide: otherwise every native
+   scroll (opening a page at #section, find-in-page, focusing a form field)
+   starts a second, CSS-driven glide that Lenis then has to fight. Without JS
+   the html{scroll-behavior:smooth} rule above still applies. */
+html.lenis{ scroll-behavior:auto !important }
+.lenis:not(.lenis-autoToggle).lenis-stopped{ overflow:clip }
+.lenis [data-lenis-prevent]{ overscroll-behavior:contain }
+.lenis.lenis-smooth iframe{ pointer-events:none }
+
 /* --- Hero entrance: the stack lifts in one beat after another --- */
 .hero-bg .kicker,
 .hero-bg h1,
