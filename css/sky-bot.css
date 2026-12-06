@@ -1,0 +1,350 @@
+/* ============================================================
+   SKY Bot: chat assistant that sits above the WhatsApp button.
+   Self-contained: works on main, startup and financial pages.
+   js/sky-bot.js builds the markup and positions .skybot-launcher
+   directly above whichever WhatsApp button the page has.
+   ============================================================ */
+
+.skybot {
+  --sb-navy: #0E2949;
+  --sb-ink: #0A1A2F;
+  --sb-steel: #2E6BB0;
+  --sb-steel-lt: #4f93d9;
+  --sb-gold: #F2C879;
+  --sb-paper: #F4F7FB;
+  --sb-line: #dbe4ef;
+  --sb-text: #1b2b40;
+  --sb-muted: #5d6f86;
+  --sb-wa: #25d366;
+  --sb-right: 22px;   /* updated by JS to line up with the WhatsApp button */
+  --sb-bottom: 96px;
+  --sb-size: 56px;
+  font-family: 'Manrope', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.skybot *, .skybot *::before, .skybot *::after { box-sizing: border-box; }
+
+/* ---- Launcher ---- */
+.skybot-launcher {
+  position: fixed;
+  right: var(--sb-right);
+  bottom: var(--sb-bottom);
+  width: var(--sb-size); height: var(--sb-size);
+  margin: 0;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #fff;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(155deg, var(--sb-steel-lt) 0%, var(--sb-steel) 48%, var(--sb-navy) 100%);
+  box-shadow: 0 10px 24px rgba(14, 41, 73, 0.45), 0 0 0 2px rgba(255, 255, 255, 0.92);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 101;
+  transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.25s;
+}
+.skybot-launcher:hover { transform: scale(1.08); box-shadow: 0 14px 30px rgba(14, 41, 73, 0.5), 0 0 0 2px #fff; }
+.skybot-launcher:focus-visible { outline: 3px solid var(--sb-gold); outline-offset: 3px; }
+.skybot-launcher svg { display: block; transition: transform 0.25s, opacity 0.2s; }
+.skybot-launcher .sb-ico-chat { width: 58%; height: 58%; filter: drop-shadow(0 1px 1.5px rgba(10, 26, 47, 0.35)); }
+.skybot-launcher .sb-ico-close { position: absolute; width: 40%; height: 40%; opacity: 0; transform: rotate(-90deg) scale(0.6); }
+.skybot.is-open .skybot-launcher .sb-ico-chat { opacity: 0; transform: rotate(90deg) scale(0.6); }
+.skybot.is-open .skybot-launcher .sb-ico-close { opacity: 1; transform: none; }
+
+/* "online" dot, kept inside the button's edge */
+.skybot-launcher::after {
+  content: "";
+  position: absolute; top: 4%; right: 4%;
+  width: 22%; height: 22%; border-radius: 50%;
+  background: var(--sb-wa);
+  border: 2px solid #fff;
+  box-sizing: border-box;
+}
+.skybot.is-open .skybot-launcher::after { display: none; }
+
+/* ---- "Ask SKY Bot" hint pill ---- */
+.skybot-hint {
+  position: fixed;
+  right: calc(var(--sb-right) + var(--sb-size) + 12px);
+  bottom: calc(var(--sb-bottom) + (var(--sb-size) - 36px) / 2);
+  height: 36px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 14px 0 16px;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--sb-navy);
+  font-family: inherit; font-weight: 700; font-size: 13.5px; line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(10, 26, 47, 0.22);
+  cursor: pointer;
+  z-index: 101;
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition: opacity 0.35s, transform 0.35s;
+}
+.skybot-hint.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.skybot-hint::after {
+  content: "";
+  position: absolute; right: -5px; top: 50%;
+  width: 10px; height: 10px; margin-top: -5px;
+  background: #fff; transform: rotate(45deg);
+}
+.skybot.is-open .skybot-hint { display: none; }
+
+/* ---- Panel ---- */
+.skybot-panel {
+  position: fixed;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  right: max(16px, var(--sb-right));
+  bottom: calc(var(--sb-bottom) + var(--sb-size) + 14px);
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  height: min(600px, calc(100vh - var(--sb-bottom) - var(--sb-size) - 40px));
+  min-height: 320px;
+  display: flex; flex-direction: column;
+  background: #fff;
+  color: var(--sb-text);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(10, 26, 47, 0.38), 0 0 0 1px rgba(14, 41, 73, 0.08);
+  z-index: 990;
+  transform-origin: bottom right;
+  animation: sbIn 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.skybot-panel[hidden] { display: none !important; }
+@keyframes sbIn { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+.skybot-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 12px 14px 16px;
+  color: #fff;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(79, 147, 217, 0.55) 0%, rgba(79, 147, 217, 0) 60%),
+    linear-gradient(135deg, var(--sb-ink) 0%, var(--sb-navy) 55%, #173a66 100%);
+  border-bottom: 2px solid rgba(242, 200, 121, 0.7);
+  flex: none;
+}
+.skybot-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  flex: none;
+  box-shadow: 0 0 0 2px rgba(242, 200, 121, 0.8);
+  overflow: hidden;
+}
+.skybot-avatar img { width: 32px; height: 32px; object-fit: contain; }
+.skybot-title { flex: 1; min-width: 0; }
+.skybot-name {
+  margin: 0;
+  font-family: inherit; font-weight: 700; font-size: 16.5px; line-height: 1.2;
+  color: #fff; letter-spacing: 0.01em;
+}
+.skybot-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px; line-height: 1.3;
+  color: #c9d9ec;
+  display: flex; align-items: center; gap: 6px;
+}
+.skybot-sub::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--sb-wa); flex: none;
+}
+.skybot-iconbtn {
+  width: 34px; height: 34px;
+  border: 0; border-radius: 10px;
+  background: transparent; color: #dfe8f3;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex: none;
+  transition: background 0.2s, color 0.2s;
+}
+.skybot-iconbtn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.skybot-iconbtn:focus-visible { outline: 2px solid var(--sb-gold); outline-offset: 1px; }
+.skybot-iconbtn svg { width: 19px; height: 19px; }
+
+/* ---- Messages ---- */
+.skybot-log {
+  flex: 1; min-height: 0;
+  margin: 0;
+  outline: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 14px 8px;
+  background: var(--sb-paper);
+  display: flex; flex-direction: column; gap: 10px;
+  scrollbar-width: thin;
+}
+/* Keeps the conversation sitting at the bottom, like a messaging app,
+   instead of leaving a gap between the first message and the box. */
+.skybot-log > :first-child { margin-top: auto; }
+
+.sb-msg {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 14.5px; line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.sb-msg p { margin: 0; }
+.sb-msg p + p, .sb-msg p + ul, .sb-msg ul + p, .sb-msg p + ol, .sb-msg ol + p { margin-top: 8px; }
+.sb-msg ul, .sb-msg ol { margin: 0; padding-left: 20px; }
+.sb-msg li + li { margin-top: 3px; }
+.sb-msg strong { font-weight: 700; }
+.sb-bot {
+  align-self: flex-start;
+  background: #fff;
+  color: var(--sb-text);
+  border: 1px solid var(--sb-line);
+  border-bottom-left-radius: 5px;
+}
+.sb-bot a { color: var(--sb-steel); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.sb-bot a:hover { color: var(--sb-navy); }
+.sb-user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--sb-steel) 0%, #245a96 100%);
+  color: #fff;
+  border-bottom-right-radius: 5px;
+  white-space: pre-wrap;
+}
+.sb-note {
+  align-self: center;
+  font-size: 12px; color: var(--sb-muted);
+  text-align: center;
+  padding: 2px 8px;
+}
+
+/* typing dots */
+.sb-typing { display: inline-flex; gap: 5px; padding: 14px 16px; }
+.sb-typing span {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--sb-steel-lt);
+  animation: sbDot 1.1s infinite ease-in-out;
+}
+.sb-typing span:nth-child(2) { animation-delay: 0.15s; }
+.sb-typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes sbDot { 0%, 70%, 100% { opacity: 0.3; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-4px); } }
+
+/* ---- Quick replies ---- */
+.skybot-chips {
+  display: flex; flex-wrap: wrap; gap: 7px;
+  padding: 4px 14px 10px;
+  background: var(--sb-paper);
+  flex: none;
+}
+.skybot-chips[hidden] { display: none; }
+.skybot-chip {
+  border: 1px solid #b9cde4;
+  background: #fff;
+  color: var(--sb-navy);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-family: inherit; font-weight: 600; font-size: 13px; line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.skybot-chip:hover { background: var(--sb-navy); border-color: var(--sb-navy); color: #fff; }
+.skybot-chip:focus-visible { outline: 2px solid var(--sb-steel); outline-offset: 2px; }
+.skybot-chip.is-wa { border-color: rgba(37, 211, 102, 0.6); color: #0f7a4a; }
+.skybot-chip.is-wa:hover { background: var(--sb-wa); border-color: var(--sb-wa); color: #fff; }
+
+/* ---- Composer ---- */
+.skybot-form {
+  display: flex; align-items: flex-end; gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--sb-line);
+  background: #fff;
+  flex: none;
+}
+.skybot-input {
+  flex: 1;
+  resize: none;
+  border: 1px solid var(--sb-line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  max-height: 120px;
+  overflow-y: hidden;
+  font-family: inherit; font-weight: 400; font-size: 15px; line-height: 1.4;
+  color: var(--sb-text);
+  background: var(--sb-paper);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.skybot-input::placeholder { color: #8495ab; }
+.skybot-input:focus { border-color: var(--sb-steel-lt); background: #fff; }
+.skybot-send {
+  width: 42px; height: 42px;
+  padding: 0;
+  border: 0; border-radius: 12px;
+  background: var(--sb-steel);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex: none;
+  transition: background 0.2s, opacity 0.2s;
+}
+.skybot-send:hover { background: var(--sb-navy); }
+.skybot-send:disabled { opacity: 0.45; cursor: default; background: var(--sb-steel); }
+.skybot-send:focus-visible { outline: 2px solid var(--sb-gold); outline-offset: 2px; }
+.skybot-send svg { width: 19px; height: 19px; }
+
+.skybot-mic {
+  width: 42px; height: 42px;
+  border: 1px solid var(--sb-line); border-radius: 12px;
+  background: var(--sb-paper);
+  color: var(--sb-steel);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex: none;
+  padding: 0;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.skybot-mic[hidden] { display: none; }
+.skybot-mic:hover { background: #e6eef8; color: var(--sb-navy); }
+.skybot-mic:disabled { opacity: 0.45; cursor: default; }
+.skybot-mic:focus-visible { outline: 2px solid var(--sb-gold); outline-offset: 2px; }
+.skybot-mic svg { width: 20px; height: 20px; }
+.skybot.is-listening .skybot-mic {
+  background: #e5484d; border-color: #e5484d; color: #fff;
+  animation: sbRec 1.4s infinite;
+}
+.skybot.is-listening .skybot-input { border-color: #e5484d; background: #fff; }
+@keyframes sbRec {
+  0% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.45); }
+  70% { box-shadow: 0 0 0 10px rgba(229, 72, 77, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0); }
+}
+
+.skybot-foot {
+  margin: 0;
+  padding: 0 14px 9px;
+  background: #fff;
+  font-size: 11px; line-height: 1.35;
+  color: var(--sb-muted);
+  text-align: center;
+  flex: none;
+}
+
+/* ---- Phones: full-screen sheet ---- */
+@media (max-width: 560px) {
+  .skybot-panel {
+    left: 0; right: 0; top: 0; bottom: 0;
+    width: 100%; max-width: none;
+    height: 100%; min-height: 0;
+    border-radius: 0;
+    animation-name: sbUp;
+  }
+  @keyframes sbUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .skybot.is-open .skybot-launcher, .skybot.is-open .skybot-hint { display: none; }
+  .skybot-input { font-size: 16px; } /* stops iOS zooming in */
+  .skybot-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skybot-panel, .skybot-launcher, .skybot-launcher svg, .skybot-hint { animation: none; transition: none; }
+  .sb-typing span { animation: none; opacity: 0.7; }
+  .skybot.is-listening .skybot-mic { animation: none; }
+}
+
+@media print { .skybot { display: none !important; } }

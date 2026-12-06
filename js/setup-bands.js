@@ -91,6 +91,41 @@
     spark('left:4%;bottom:30%;animation-delay:2.6s', 'sm') +
     spark('right:30%;bottom:9%;animation-delay:1.6s', 'gold');
 
+  /* One vector design for a whole page (body.fz-blue), instead of a
+     separate one on every band. Sits behind the page, fixed to the view,
+     so the page reads as a single continuous picture while it scrolls. */
+  var PAGE =
+    '<svg class="pg-waves pg-waves--top" viewBox="0 0 1200 240" preserveAspectRatio="none" focusable="false">' +
+      '<path class="ln w2" d="M0 40C220 90 420 0 640 50S1010 110 1200 30"/>' +
+      '<path class="ln w1" d="M0 62C240 112 440 18 660 72S1020 128 1200 54"/>' +
+    '</svg>' +
+    '<svg class="pg-waves pg-waves--bottom" viewBox="0 0 1200 240" preserveAspectRatio="none" focusable="false">' +
+      '<path class="ln w2" d="M0 200C220 150 420 236 620 190S1000 130 1200 176"/>' +
+      '<path class="ln w3" d="M0 168C200 118 400 214 600 156S1000 96 1200 146"/>' +
+      '<path class="ln w1" d="M0 184C210 134 410 226 610 172S1000 112 1200 160"/>' +
+    '</svg>' +
+    '<svg class="pg-rings" viewBox="0 0 620 620" focusable="false">' +
+      '<circle cx="310" cy="310" r="40" stroke-opacity=".5"/>' +
+      '<circle cx="310" cy="310" r="78" stroke-opacity=".42"/>' +
+      '<circle class="dash ring-spin gold" cx="310" cy="310" r="116" stroke-opacity=".7"/>' +
+      '<circle cx="310" cy="310" r="154" stroke-opacity=".3"/>' +
+      '<circle cx="310" cy="310" r="196" stroke-opacity=".2"/>' +
+      '<circle cx="310" cy="310" r="242" stroke-opacity=".13"/>' +
+      '<circle cx="310" cy="310" r="292" stroke-opacity=".07"/>' +
+    '</svg>' +
+    '<svg class="pg-star" focusable="false"><use href="#sky-star8"/></svg>' +
+    '<svg class="pg-arcs" viewBox="0 0 460 340" focusable="false">' +
+      '<path class="ln" d="M380 340A80 80 0 0 1 460 260M330 340A130 130 0 0 1 460 210M280 340A180 180 0 0 1 460 160M230 340A230 230 0 0 1 460 110M180 340A280 280 0 0 1 460 60M130 340A330 330 0 0 1 460 10"/>' +
+    '</svg>' +
+    '<span class="pg-dots pg-dots--tl"></span>' +
+    '<span class="pg-dots pg-dots--br"></span>' +
+    spark('left:6%;top:18%', 'gold') +
+    spark('left:13%;top:9%;animation-delay:1.2s', 'sm') +
+    spark('right:20%;top:12%;animation-delay:.6s') +
+    spark('right:8%;top:34%;animation-delay:2s', 'sm gold') +
+    spark('left:4%;bottom:26%;animation-delay:2.6s', 'sm') +
+    spark('right:28%;bottom:12%;animation-delay:1.6s', 'gold');
+
   /* dark contact band */
   var CONTACT =
     '<svg class="ct-arcs" viewBox="0 0 520 360" focusable="false">' +
@@ -144,6 +179,15 @@
   function init() {
     if (!document.getElementById('sky-star8')) {
       document.body.insertAdjacentHTML('afterbegin', DEFS);
+    }
+
+    // Pages painted as one continuous colour (the Free Zones index) get a
+    // single vector design behind the whole page, not one per band.
+    if (document.body.classList.contains('fz-blue')) {
+      if (!document.querySelector('.page-deco')) {
+        document.body.appendChild(deco('pg-deco page-deco', PAGE));
+      }
+      return;
     }
 
     Array.prototype.forEach.call(document.querySelectorAll('.offer-band--promo'), function (band) {

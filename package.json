@@ -1,0 +1,17 @@
+{
+  "name": "skyweb",
+  "private": true,
+  "type": "module",
+  "description": "SKY Corporate Services website, served by a Cloudflare Worker that also runs SKY Bot.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "check": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}

@@ -172,3 +172,61 @@ section.alt.deco-band,.vat-band.deco-band{overflow:hidden}
   .wht-deco .wht-star{width:260px;height:260px;right:-100px;top:-100px}
   .wht-deco .wht-dots{display:none}
 }
+
+/* ---- 5. one design for a whole page ------------------------------------
+   Used on the Free Zones index (body.fz-blue), where the page is a single
+   continuous blue instead of separate bands. js/setup-bands.js adds one
+   .page-deco to the body; it is fixed to the view, like the page's own
+   gradient, so the whole page carries one picture rather than a repeated
+   band pattern. It paints behind everything (z-index:-1 works because the
+   body's background is propagated to the page canvas). */
+.page-deco{
+  position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(900px 620px at 100% 0,rgba(91,140,255,.3),transparent 70%),
+    radial-gradient(760px 520px at 0 100%,rgba(230,180,90,.12),transparent 70%),
+    radial-gradient(1000px 460px at 100% 100%,rgba(3,18,63,.4),transparent 75%);
+}
+
+.pg-deco .pg-rings{
+  right:min(-150px,-8vw);top:min(-150px,-8vw);
+  width:clamp(520px,58vw,860px);height:clamp(520px,58vw,860px);
+}
+.pg-deco .pg-rings circle{fill:none;stroke:#fff;vector-effect:non-scaling-stroke}
+.pg-deco .pg-rings .dash{stroke-dasharray:2 7}
+.pg-deco .pg-rings .ring-spin{transform-box:fill-box;transform-origin:center;animation:bdSpin 90s linear infinite}
+.pg-deco .pg-rings .gold{stroke:#E6B45A}
+
+.pg-deco .pg-waves{left:0;width:100%;height:min(260px,30vh)}
+.pg-deco .pg-waves--top{top:0;opacity:.7}
+.pg-deco .pg-waves--bottom{bottom:0}
+.pg-deco .pg-waves .w1{stroke:rgba(255,255,255,.28)}
+.pg-deco .pg-waves .w2{stroke:rgba(255,255,255,.14)}
+.pg-deco .pg-waves .w3{stroke:rgba(230,180,90,.4)}
+
+.pg-deco .pg-star{
+  left:clamp(-220px,-12vw,-110px);bottom:clamp(-220px,-12vw,-110px);
+  width:clamp(360px,42vw,620px);height:clamp(360px,42vw,620px);
+  opacity:.13;animation:bdSpin 150s linear infinite reverse;
+}
+
+.pg-deco .pg-arcs{right:0;bottom:0;width:min(520px,42vw);height:auto;opacity:.14}
+
+.pg-deco .pg-dots{
+  position:absolute;width:200px;height:140px;
+  background:radial-gradient(rgba(217,228,255,.4) 1.2px,transparent 1.7px) 0 0/16px 16px;
+}
+.pg-deco .pg-dots--tl{left:clamp(16px,4vw,56px);top:clamp(90px,12vh,150px);
+  -webkit-mask:linear-gradient(135deg,#000 20%,transparent 85%);mask:linear-gradient(135deg,#000 20%,transparent 85%)}
+.pg-deco .pg-dots--br{right:clamp(24px,8vw,140px);bottom:clamp(60px,10vh,120px);
+  background-image:radial-gradient(rgba(230,180,90,.5) 1.2px,transparent 1.7px);
+  -webkit-mask:linear-gradient(315deg,#000 20%,transparent 85%);mask:linear-gradient(315deg,#000 20%,transparent 85%)}
+
+.pg-deco .lic-spark{width:18px;height:18px;color:#fff;transform-origin:center;animation:bdTwinkle 3.4s ease-in-out infinite}
+.pg-deco .lic-spark.gold{color:#E6B45A}
+.pg-deco .lic-spark.sm{width:11px;height:11px}
+
+@media(max-width:760px){
+  .pg-deco .pg-dots--br{display:none}
+  .pg-deco .pg-arcs{width:70vw;opacity:.1}
+}

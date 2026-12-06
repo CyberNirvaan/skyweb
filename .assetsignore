@@ -8,3 +8,11 @@ node_modules
 *.bak
 .DS_Store
 Thumbs.db
+# SKY Bot's server code, build tools and local state (not part of the site).
+package.json
+package-lock.json
+worker
+tools
+.dev.vars*
+.env*
+.wrangler
