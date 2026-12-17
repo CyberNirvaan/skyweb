@@ -45,6 +45,8 @@ PAGES = [
     ("services/fz-dafza.html", "free-zone", "Dubai", ["dafza", "dubai airport free zone", "airport free zone"]),
     ("services/fz-dmcc.html", "free-zone", "Dubai", ["dmcc", "dubai multi commodities centre", "commodities", "jlt"]),
     ("services/fz-dubaisouth.html", "free-zone", "Dubai", ["dubai south", "dwc", "expo"]),
+    ("services/fz-jafza.html", "free-zone", "Dubai",
+     ["jafza", "jebel ali", "jebel ali free zone", "port", "jebel ali port", "warehouse", "dp world"]),
     ("services/fz-shams.html", "free-zone", "Sharjah", ["shams", "sharjah media city", "media city"]),
     ("services/fz-spc.html", "free-zone", "Sharjah", ["spc", "sharjah publishing city", "publishing"]),
     ("services/fz-saif.html", "free-zone", "Sharjah", ["saif", "saif zone", "sharjah airport free zone", "sharjah airport international free zone"]),
@@ -68,22 +70,20 @@ PAGES = [
     # SKY Financial Solutions
     ("services/banking-services.html", "financial", None, ["financial solutions", "sky financial", "finance", "funding", "capital", "credit", "corporate banking"]),
     ("services/fin-about.html", "financial", None, ["sky financial solutions", "about financial solutions"]),
-    ("services/fin-assessment.html", "financial", None, ["capital assessment", "funding assessment", "eligibility"]),
     ("services/fin-process.html", "financial", None, ["capital raising", "execution plan", "funding process"]),
-    ("services/fin-bank-accounts.html", "financial", None, ["sme bank account", "sme account"]),
+    ("services/fin-bank-accounts.html", "financial", None, ["corporate bank account", "sme bank account", "business account opening"]),
     ("services/fin-bank-lending.html", "financial", None, ["business loan", "sme loan", "bank loan", "bank lending"]),
     ("services/fin-nbfi-lending.html", "financial", None, ["nbfi", "non bank lending", "finance company"]),
     ("services/fin-private-credit.html", "financial", None, ["private credit", "private funding", "private lending", "investor funding"]),
     ("services/fin-working-capital.html", "financial", None, ["working capital", "cash flow", "overdraft", "trade finance"]),
     ("services/fin-bill-discounting.html", "financial", None, ["bill discounting", "invoice discounting", "invoice finance", "receivables"]),
-    ("services/fin-bridge-finance.html", "financial", None, ["bridge finance", "bridging loan", "short term funding", "short-term funding"]),
 ]
 
 TITLE_SUFFIX = re.compile(r"\s*[|—–-]\s*SKY (Corporate Services|Financial Solutions)\s*$")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 SKIP_TAGS = {"script", "style", "svg", "noscript", "template", "header", "footer", "nav", "form", "button", "select"}
 # Decorative numbers on step and "why choose" cards ("1", "2"...).
-SKIP_CLASSES = {"numbig", "n"}
+SKIP_CLASSES = {"numbig", "n", "step__dot"}
 # Copy that is still a template placeholder must never reach the bot.
 PLACEHOLDER = re.compile(r"\[\s*placeholder|lorem ipsum", re.I)
 

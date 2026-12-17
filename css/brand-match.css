@@ -192,9 +192,6 @@ nav.svc > .item > a { padding-left: 7px; padding-right: 7px; }
    ========================================================================== */
 .metric,
 .feature,
-.criteria,
-.assess__form,
-.assess__summary,
 .est__inputs,
 .est__out,
 .hero__panel,
@@ -242,8 +239,7 @@ nav.svc > .item > a { padding-left: 7px; padding-right: 7px; }
   padding-left: 7px;
   padding-right: 7px;
 }
-.fin-nav .drop a,
-.fin-nav .sub a { font-size: 0.9rem; }
+.fin-nav .drop a { font-size: 0.9rem; }
 .fin-header .btn { font-size: 0.82rem; padding: 12px 20px; }
 
 /* Just above the collapse point the full-size row runs out of room, so the

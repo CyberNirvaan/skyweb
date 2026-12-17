@@ -4,3 +4,9 @@
 # Send old links and search results to the Ajman free zones listing instead of a 404.
 /services/fz-ajman-mediacity.html  /services/freezones.html#ajman  301
 /services/fz-ajman-mediacity       /services/freezones.html#ajman  301
+
+# Capital Assessment and Short-Term Funding were removed (Dec 2026).
+/services/fin-assessment.html      /services/banking-services.html           301
+/services/fin-assessment           /services/banking-services.html           301
+/services/fin-bridge-finance.html  /services/banking-services.html#services  301
+/services/fin-bridge-finance       /services/banking-services.html#services  301

@@ -15,9 +15,8 @@
      3  Scroll spy for the section nav
      4  Reveal on scroll
      5  Execution timeline progress
-     6  Capital assessment form
-     7  Funding estimator
-     8  Request Advisory pop-up
+     6  Funding estimator
+     7  Request Advisory pop-up
    ========================================================================== */
 (function () {
   'use strict';
@@ -182,191 +181,107 @@
     steps.forEach(function (s) { io.observe(s); });
   })();
 
-  /* ---------- 6  Capital assessment form ---------------------------------- */
-  (function assessment() {
-    var form = document.getElementById('assessForm');
-    if (!form) return;
+  /* ---------- 6  Funding estimator ----------------------------------------
+     Used in two places: the home page, where the visitor picks the facility,
+     and the banner of each core service page, where the facility is fixed by
+     data-facility on the #estimator element.
 
-    var size = document.getElementById('facilitySize');
-    var sizeOut = document.getElementById('sizeOut');
-    var timing = document.getElementById('closeTimeline');
-    var outSize = document.getElementById('outSize');
-    var outType = document.getElementById('outType');
-    var outTime = document.getElementById('outTime');
-    var outChannel = document.getElementById('outChannel');
-
-    // Slider positions, so the control reads in real facility brackets rather
-    // than a raw number the visitor has to interpret.
-    var BRACKETS = [
-      'AED 50K – 500K', 'AED 500K – 1M', 'AED 1M – 5M', 'AED 5M', 'AED 5M – 10M', 'AED 10M – 25M',
-      'AED 25M – 50M', 'AED 50M – 100M', 'AED 100M – 250M', 'AED 250M – 500M',
-      'AED 500M – 1B', 'Above AED 1B'
-    ];
-
-    function bracket() {
-      return BRACKETS[Number(size && size.value) || 0] || BRACKETS[0];
-    }
-
-    function facilityType() {
-      var checked = form.querySelector('input[name="facilityType"]:checked');
-      return checked ? checked.value : 'Domestic';
-    }
-
-    /* An indicative starting point only — deliberately coarse, and captioned as
-       such in the markup. Urgency pushes toward private funding; larger tickets
-       toward banks. Domestic vs cross-border no longer moves the suggestion now
-       that trade finance has gone, but it still travels with the brief, because
-       it changes which lenders we actually approach. */
-    function suggestChannel() {
-      var idx = Number(size && size.value) || 0;
-      var urgent = timing && timing.value === 'Under 30 days';
-      if (urgent) return 'Private funding / lending';
-      if (idx <= 3) return 'NBFI lending';
-      return 'SME / business loan';
-    }
-
-    function paint() {
-      var b = bracket();
-      if (sizeOut) sizeOut.textContent = b;
-      if (outSize) { outSize.textContent = b; outSize.classList.add('is-set'); }
-      if (outType) outType.textContent = facilityType();
-      if (outTime && timing) {
-        outTime.textContent = timing.options[timing.selectedIndex].value;
-      }
-      if (outChannel) outChannel.textContent = suggestChannel();
-
-      // Paint the filled portion of the range track.
-      if (size) {
-        var pct = ((size.value - size.min) / (size.max - size.min)) * 100;
-        size.style.setProperty('--pct', pct + '%');
-      }
-    }
-
-    form.addEventListener('input', paint);
-    form.addEventListener('change', paint);
-    paint();
-
-    /* No back end on this site, so the brief is handed to WhatsApp — the same
-       route every other SKY form uses. */
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      var company = (form.elements.company.value || '').trim();
-      var name = (form.elements.contactName.value || '').trim();
-
-      if (!company || !name) {
-        var missing = !company ? form.elements.company : form.elements.contactName;
-        missing.focus();
-        missing.style.borderColor = '#c0392b';
-        setTimeout(function () { missing.style.borderColor = ''; }, 2200);
-        return;
-      }
-
-      var notes = (form.elements.notes.value || '').trim();
-      var lines = [
-        'Capital assessment request — SKY Financial Solutions',
-        '',
-        'Company: ' + company,
-        'Contact: ' + name,
-        'Target facility size: ' + bracket(),
-        'Facility type: ' + facilityType(),
-        'Target closing: ' + (timing ? timing.value : '—'),
-        'Indicative channel: ' + suggestChannel()
-      ];
-      if (notes) lines.push('', 'Notes: ' + notes);
-
-      window.open(
-        'https://wa.me/971558353283?text=' + encodeURIComponent(lines.join('\n')),
-        '_blank',
-        'noopener'
-      );
-    });
-  })();
-
-
-  /* ---------- 7  Funding estimator (hub page) -----------------------------
      Indicative sizing only. Deliberately coarse arithmetic on two inputs, and
      captioned as such in the markup — it exists to start a conversation, not
      to stand in for a credit assessment. If this block never runs the section
      still reads: the resting HTML already shows a worked example.          */
   (function estimator() {
+    var section = document.getElementById('estimator');
     var rev = document.getElementById('estRevenue');
-    if (!rev) return;
+    if (!section || !rev) return;
 
     var revOut   = document.getElementById('estRevenueOut');
     var facility = document.getElementById('estFacility');
     var limitOut = document.getElementById('estLimit');
     var outType  = document.getElementById('estOutType');
+    var outRange = document.getElementById('estOutRange');
     var outSec   = document.getElementById('estOutSec');
     var outChan  = document.getElementById('estOutChannel');
     var outTenor = document.getElementById('estOutTenor');
-    var section  = document.getElementById('estimator');
 
-    /* Share of annual turnover a lender will typically work from as a starting
-       bracket, before any of the things that actually decide it — coverage,
-       debtor quality, sector appetite — are looked at. */
+    /* All money is in AED millions.
+       min/max   the published range for the facility. A result never falls
+                 outside it. Keep these in step with the ranges in the pages.
+       turnover  slider [lowest, highest, step, starting point]
+       share     share of annual turnover used as the starting bracket, before
+                 any of the things that actually decide it are looked at.     */
     var SHAPE = {
-      working: { label: 'Working capital line',    share: 0.20, tenor: '12 months, revolving' },
-      bridge:  { label: 'Short-term funding',      share: 0.30, tenor: '1 to 12 months, bullet' },
-      term:    { label: 'Term loan / capex',       share: 0.45, tenor: '3 to 7 years, amortising' },
-      bill:    { label: 'Bill discounting',        share: 0.15, tenor: 'Rolling, per invoice' }
+      sme:       { label: 'SME / Business Loan',  min: 0.25,  max: 2,    turnover: [0.5, 25, 0.5, 8],
+                   share: 0.20, tenor: '1 to 4 years, amortising', channel: ['Bank lending', 'NBFI lending'] },
+      working:   { label: 'Working Capital',      min: 0.025, max: 0.25, turnover: [0.5, 5, 0.1, 3],
+                   share: 0.05, tenor: '12 months, revolving',     channel: ['Bank lending', 'NBFI lending'] },
+      nbfi:      { label: 'NBFI Lending',         min: 0.05,  max: 0.5,  turnover: [0.5, 5, 0.1, 3],
+                   share: 0.10, tenor: '1 to 3 years, amortising', channel: ['NBFI lending', 'NBFI lending'] },
+      'private': { label: 'Private Funding',      min: 0.5,   max: 3,    turnover: [3, 20, 0.5, 10],
+                   share: 0.15, tenor: '1 to 3 years, by structure', channel: ['Private funding', 'Private funding'] }
     };
 
-    function security() {
-      var checked = section && section.querySelector('input[name="estSecurity"]:checked');
-      return checked ? checked.value : 'Secured';
+    function kind() {
+      var k = facility ? facility.value : section.getAttribute('data-facility');
+      return SHAPE[k] ? k : 'sme';
     }
 
-    /* Cash-flow-only lending sits at a materially lower advance against
-       turnover than a secured facility — the discount here reflects that. */
-    function secured() { return security() === 'Secured'; }
-
-    function money(millions) {
-      if (millions >= 100) return 'AED ' + Math.round(millions / 10) * 10 + 'M';
-      if (millions >= 10)  return 'AED ' + Math.round(millions) + 'M';
-      if (millions >= 1)   return 'AED ' + (Math.round(millions * 10) / 10) + 'M';
-      return 'AED ' + (Math.round(millions * 1000 / 50) * 50) + 'K';
+    function secured() {
+      var checked = section.querySelector('input[name="estSecurity"]:checked');
+      return !checked || checked.value === 'Secured';
     }
 
-    function channel(turnover, kind) {
-      if (kind === 'bill')   return 'Bill discounting / NBFI';
-      if (kind === 'bridge') return secured() ? 'Private funding / NBFI' : 'Private funding';
-      if (!secured())        return turnover >= 25 ? 'Private funding' : 'NBFI lending';
-      return turnover >= 10 ? 'SME / business loan' : 'NBFI lending';
+    function amount(millions) {
+      if (millions >= 1000) return (Math.round(millions / 100) / 10) + 'B';
+      if (millions >= 100)  return Math.round(millions / 10) * 10 + 'M';
+      if (millions >= 10)   return Math.round(millions) + 'M';
+      if (millions >= 1)    return (Math.round(millions * 10) / 10) + 'M';
+      return Math.round(millions * 1000 / 5) * 5 + 'K';
+    }
+
+    // Each facility suits a different size of business, so the turnover slider
+    // is rescaled when the facility changes.
+    function rescale() {
+      var t = SHAPE[kind()].turnover;
+      rev.min = t[0]; rev.max = t[1]; rev.step = t[2]; rev.value = t[3];
     }
 
     function paint() {
-      var turnover = Number(rev.value) || 1;                 // AED millions
-      var kind = facility ? facility.value : 'working';
-      var shape = SHAPE[kind] || SHAPE.working;
+      var shape = SHAPE[kind()];
+      var turnover = Number(rev.value);
 
+      /* Cash-flow-only lending sits at a materially lower advance against
+         turnover than a secured facility — the discount here reflects that. */
       var limit = turnover * shape.share * (secured() ? 1 : 0.6);
+      limit = Math.min(shape.max, Math.max(shape.min, limit));
+      var top = shape.open && limit >= shape.max ? '+' : '';
 
-      if (revOut)   revOut.textContent = money(turnover);
-      if (limitOut) limitOut.textContent = money(limit);
-      if (outType)  outType.textContent = shape.label;
-      if (outSec)   { outSec.textContent = secured() ? 'Tangible security' : 'Cash flow only'; }
-      if (outChan)  { outChan.textContent = channel(turnover, kind); outChan.classList.add('is-set'); }
+      if (revOut)   revOut.textContent = 'AED ' + amount(turnover);
+      rev.setAttribute('aria-valuetext', 'AED ' + amount(turnover));
+      if (limitOut) limitOut.textContent = 'AED ' + amount(limit) + top;
+      if (outType && facility) outType.textContent = shape.label;
+      if (outRange) outRange.textContent = 'AED ' + amount(shape.min) + ' – ' + amount(shape.max) + (shape.open ? '+' : '');
+      if (outSec)   outSec.textContent = secured() ? 'Tangible security' : 'Cash flow only';
+      if (outChan)  { outChan.textContent = shape.channel[secured() ? 0 : 1]; outChan.classList.add('is-set'); }
       if (outTenor) outTenor.textContent = shape.tenor;
 
       var pct = ((rev.value - rev.min) / (rev.max - rev.min)) * 100;
       rev.style.setProperty('--pct', pct + '%');
     }
 
-    if (section) {
-      section.addEventListener('input', paint);
-      section.addEventListener('change', paint);
-    }
+    if (facility) facility.addEventListener('change', rescale);
+    section.addEventListener('input', paint);
+    section.addEventListener('change', paint);
+    rescale();
     paint();
   })();
 
 
-  /* ---------- 8  Request Advisory pop-up ----------------------------------
+  /* ---------- 7  Request Advisory pop-up ----------------------------------
      Mirrors the Company Setup pages' quote modal. Any link or button whose
      label starts with "request advisory" opens it, so the header CTA and any
      in-page link both work without needing a handler of their own. With the
-     script absent those links still navigate to the assessment page, which is
-     the same brief in full-page form — so nothing is lost.                 */
+     script absent those links still go to the contact details in the footer.  */
   (function advisoryModal() {
     var modal = document.getElementById('sky-advisory-modal');
     if (!modal) return;
@@ -423,8 +338,7 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
 
-    /* No back end here either — the brief goes to WhatsApp, the same route the
-       capital assessment form above uses. */
+    /* No back end on this site: SkySuccess (js/sky-success.js) emails the request. */
     var form = modal.querySelector('form');
     if (!form) return;
 

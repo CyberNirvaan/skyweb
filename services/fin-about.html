@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/financial.css?v=19">
-  <link rel="stylesheet" href="../css/brand-match.css?v=8">
+  <link rel="stylesheet" href="../css/financial.css?v=23">
+  <link rel="stylesheet" href="../css/brand-match.css?v=9">
   <link rel="stylesheet" href="../css/socials.css?v=2">
   <link rel="stylesheet" href="../css/mobile-perf.css?v=2">
 <link rel="stylesheet" href="../css/sky-bot.css?v=3">
@@ -37,64 +37,146 @@
 
     <nav class="fin-nav" id="finNav" aria-label="Main">
       <a href="banking-services.html">Home</a>
-      <a href="fin-about.html" class="is-active">About</a>
       <span class="has-drop">
         <a href="fin-bank-accounts.html">Core Services</a>
         <span class="drop">
-          <a href="fin-bank-accounts.html">SME/ Corporate Bank Account</a>
-          <a href="fin-bank-lending.html">SME/ Business Loan</a>
-          <a href="fin-private-credit.html">Private Funding/ Lending</a>
+          <a href="fin-bank-accounts.html">Corporate Bank Account</a>
+          <a href="fin-bank-lending.html">SME / Business Loan</a>
+          <a href="fin-working-capital.html">Working Capital</a>
           <a href="fin-nbfi-lending.html">NBFI Lending</a>
-          <span class="has-sub">
-            <a href="fin-bridge-finance.html">Short-Term Funding</a>
-            <span class="sub">
-              <a href="fin-working-capital.html">Working Capital</a>
-              <a href="fin-bill-discounting.html">Bill Discounting</a>
-            </span>
-          </span>
+          <a href="fin-private-credit.html">Private Funding / Lending</a>
+          <a href="fin-bill-discounting.html">Bill Discounting</a>
         </span>
       </span>
       <a href="banking-services.html#estimator">Funding Estimator</a>
       <a href="fin-process.html">Our Process</a>
+      <span class="has-drop">
+        <a href="fin-about.html" class="is-active">About</a>
+        <span class="drop">
+          <a href="fin-about.html#overview">Company Overview</a>
+          <a href="fin-about.html#what-we-do">What We Do</a>
+          <a href="fin-about.html#vision-mission">Vision &amp; Mission</a>
+          <a href="fin-about.html#md-desk">From MD's Desk</a>
+          <a href="fin-about.html#why-us">Why Choose Us</a>
+          <a href="fin-about.html#reviews">Reviews</a>
+          <a href="fin-about.html#faqs">FAQ's</a>
+        </span>
+      </span>
       <a href="#contact">Contact</a>
     </nav>
 
     <a class="top-phone" href="tel:+971558353283" aria-label="Call us on +971 55 835 3283" title="+971 55 835 3283"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call Us</span></a>
-    <a class="btn btn--gold" href="fin-assessment.html">Request Advisory</a>
+    <a class="btn btn--gold" href="#contact">Request Advisory</a>
   </div>
 </header>
 
 <main>
 
-  <!-- HERO -->
   <!-- ====================================================================
-       ABOUT — mirrors the Company Setup about page, adapted to this section
+       ABOUT — same shape as the Company Startup about page (services/about.html):
+       page head, jump bar, overview, what we do, vision & mission, the MD's
+       message, why choose us, reviews, FAQs. Content is this section's own.
        ================================================================= -->
-  <section class="section section--ink">
+  <section class="page-hero">
     <div class="shell">
-      <div class="sec-head sec-head--center">
-        <p class="kicker">About Us</p>
-        <h2>SKY Financial Solutions</h2>
-        <p>The capital advisory arm of SKY Corporate Services &mdash; lender-agnostic, and paid to get the structure right rather than to place a product.</p>
+      <p class="crumb">
+        <a href="banking-services.html">SKY Financial Solutions</a><i>/</i><b>About Us</b>
+      </p>
+      <p class="kicker">About Us</p>
+      <h1>About SKY Financial Solutions</h1>
+      <p class="page-hero__lead">The capital advisory arm of SKY Corporate Services &mdash; lender-agnostic, and paid to get the structure right rather than to place a product.</p>
+      <div class="page-hero__cta">
+        <a class="btn btn--gold" href="#contact">Request Advisory</a>
+        <a class="btn btn--ghost-light" href="banking-services.html#estimator">Funding Estimator</a>
       </div>
     </div>
   </section>
 
+  <nav class="sec-nav" aria-label="About Us sections">
+    <div class="shell">
+      <a href="#overview">Company Overview</a>
+      <a href="#what-we-do">What We Do</a>
+      <a href="#vision-mission">Vision &amp; Mission</a>
+      <a href="#md-desk">From MD's Desk</a>
+      <a href="#why-us">Why Choose Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faqs">FAQ's</a>
+    </div>
+  </nav>
+
+  <!-- 1. COMPANY OVERVIEW ------------------------------------------------ -->
   <section class="section" id="overview">
     <div class="shell">
       <div class="sec-head sec-head--center">
         <p class="kicker">Company Overview</p>
-        <h2>Who we are</h2>
+        <h2>SKY Financial Solutions</h2>
       </div>
       <div class="about-prose">
         <p>SKY Financial Solutions is the corporate banking and capital procurement practice within SKY Corporate Services. Where our company setup team puts a licence, visas and a bank account in place, this side of the business deals with what comes next: funding the operation and structuring the facilities that let it grow.</p>
-        <p>We are deliberately lender-agnostic. We are not tied to a single bank, and we do not earn more by steering you toward one channel over another. That matters, because the right answer for a UAE corporate is rarely the first product it is offered &mdash; it may be a bank facility, an NBFI line, private credit, or a short-term bridge against a defined exit.</p>
+        <p>We are deliberately lender-agnostic. We are not tied to a single bank, and we do not earn more by steering you toward one channel over another. That matters, because the right answer for a UAE corporate is rarely the first product it is offered &mdash; it may be a bank facility, an NBFI line, private funding, a working capital line or bill discounting.</p>
         <p>Every mandate starts the same way: a clear read of the numbers, an honest view of what the market will actually fund, and a timetable you can plan around.</p>
+      </div>
+      <div class="signpost" style="margin-top:38px">
+        <div class="reveal">
+          <h3>Licence to capital</h3>
+          <p>The same firm that handles your trade licence, visas and corporate account structures the funding. Nothing is re-explained to a new party.</p>
+        </div>
+        <div class="reveal" style="--d:90ms">
+          <h3>A working lender network</h3>
+          <p>Relationships across UAE banks, non-banking financial institutions and private credit funds &mdash; approached in parallel rather than one at a time.</p>
+        </div>
+        <div class="reveal" style="--d:180ms">
+          <h3>Structure before product</h3>
+          <p>We size the requirement against the financials first, then take it to the lenders whose current mandate fits it.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--paper" id="vision-mission">
+  <!-- 2. WHAT WE DO ------------------------------------------------------- -->
+  <section class="section section--ink" id="what-we-do">
+    <div class="shell">
+      <div class="sec-head sec-head--center">
+        <p class="kicker">What we do</p>
+        <h2>Our Core Services</h2>
+      </div>
+      <div class="signpost">
+        <a class="reveal" href="fin-bank-accounts.html">
+          <h3>Corporate Bank Account</h3>
+          <p>SME and corporate account opening, multi-currency structures and compliance-ready KYC files.</p>
+          <span>See the detail &rarr;</span>
+        </a>
+        <a class="reveal" style="--d:60ms" href="fin-bank-lending.html">
+          <h3>SME / Business Loan</h3>
+          <p>Bilateral and syndicated term debt plus working capital lines from regulated banks.</p>
+          <span>See the detail &rarr;</span>
+        </a>
+        <a class="reveal" style="--d:120ms" href="fin-working-capital.html">
+          <h3>Working Capital</h3>
+          <p>Revolving lines and borrowing-base structures sized against the real cash conversion cycle.</p>
+          <span>See the detail &rarr;</span>
+        </a>
+        <a class="reveal" style="--d:180ms" href="fin-nbfi-lending.html">
+          <h3>NBFI Lending</h3>
+          <p>Mid-tier lenders bridging the gap between bank criteria and private credit pricing.</p>
+          <span>See the detail &rarr;</span>
+        </a>
+        <a class="reveal" style="--d:240ms" href="fin-private-credit.html">
+          <h3>Private Funding / Lending</h3>
+          <p>Direct lending, mezzanine and asset-backed structures where speed outranks pricing.</p>
+          <span>See the detail &rarr;</span>
+        </a>
+        <a class="reveal" style="--d:300ms" href="fin-bill-discounting.html">
+          <h3>Bill Discounting</h3>
+          <p>Approved invoices turned into cash on issue rather than on payment, disclosed or confidential.</p>
+          <span>See the detail &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. VISION AND MISSION ----------------------------------------------- -->
+  <section class="section" id="vision-mission">
     <div class="shell">
       <div class="sec-head sec-head--center">
         <p class="kicker">Vision &amp; Mission</p>
@@ -111,52 +193,57 @@
           <p>To be the advisory UAE corporates call first when funding matters &mdash; trusted because we tell clients what a raise will realistically achieve before they commit to it.</p>
         </div>
       </div>
+      <div class="stand-for">
+        <h3>What we stand for</h3>
+        <ul class="checks">
+          <li><b>Independence</b> &mdash; no exclusive tie to any bank, NBFI or fund.</li>
+          <li><b>Candour</b> &mdash; you hear what the market will fund today, including when the answer is to wait.</li>
+          <li><b>Preparation</b> &mdash; the file is built for the credit committee that will read it.</li>
+          <li><b>Follow-through</b> &mdash; we stay on the mandate until the facility is signed.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
+  <!-- 4. FROM THE MD'S DESK ------------------------------------------------ -->
   <section class="section section--ink" id="md-desk">
     <div class="shell">
       <div class="sec-head sec-head--center">
         <p class="kicker">From the M.D.'s Desk</p>
         <h2>A message from our Managing Director</h2>
       </div>
-      <div class="md-note">
-        <p>Most businesses that come to us have already been told &ldquo;no&rdquo; at least once &mdash; often without being told why. A file gets declined for a reason that was fixable, and nobody explains which reason it was.</p>
-        <p>We built this practice to close that gap. We read the numbers first, tell you plainly what the market will fund today, and only then talk about channels. If the answer is that a raise should wait two quarters, we will say so &mdash; that conversation costs you nothing and saves a great deal.</p>
-        <p>Being lender-agnostic is the part I care most about. We are not distributing anyone's product. Our job is to put the right structure in front of the right lender, and to be straight with you about the odds.</p>
-        <p class="md-note__sign"><b>Kussum Yadav</b>Managing Director<span>SKY Corporate Services</span></p>
+      <div class="md-feature">
+        <figure class="md-photo"><img src="../images/md-kussum-yadav.jpg" alt="Kussum Yadav, Managing Director of SKY Corporate Services" loading="lazy" decoding="async"></figure>
+        <div class="md-note">
+          <p>Most businesses that come to us have already been told &ldquo;no&rdquo; at least once &mdash; often without being told why. A file gets declined for a reason that was fixable, and nobody explains which reason it was.</p>
+          <p>We built this practice to close that gap. We read the numbers first, tell you plainly what the market will fund today, and only then talk about channels. If the answer is that a raise should wait two quarters, we will say so &mdash; that conversation costs you nothing and saves a great deal.</p>
+          <p>Being lender-agnostic is the part I care most about. We are not distributing anyone's product. Our job is to put the right structure in front of the right lender, and to be straight with you about the odds.</p>
+          <p class="md-note__sign"><b>Kussum Yadav</b>Managing Director<span>SKY Corporate Services</span></p>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- 5. WHY CHOOSE US ----------------------------------------------------- -->
   <section class="section" id="why-us">
     <div class="shell">
       <div class="sec-head sec-head--center">
         <p class="kicker">Why Choose Us</p>
         <h2>Built around the raise, not the product</h2>
       </div>
-      <div class="signpost">
-        <div class="reveal">
-          <h3>Lender-agnostic</h3>
-          <p>No exclusive tie to any bank or fund. We map your requirement across six funding channels and recommend the one that actually fits.</p>
-        </div>
-        <div class="reveal" style="--d:70ms">
-          <h3>An honest read, early</h3>
-          <p>You get a realistic view of what is fundable before time and fees are committed &mdash; including when the answer is to wait.</p>
-        </div>
-        <div class="reveal" style="--d:140ms">
-          <h3>One team, licence to capital</h3>
-          <p>The same firm that handles your trade licence, visas and bank account structures the funding. Nothing is re-explained to a new party.</p>
-        </div>
-        <div class="reveal" style="--d:210ms">
-          <h3>Through to term sheet</h3>
-          <p>We stay on the file past the introduction &mdash; information memorandum, lender mapping, and the follow-ups that get a deal signed.</p>
-        </div>
+      <div class="numgrid">
+        <div class="numitem reveal"><span class="numbig">1</span><h3>Lender-agnostic</h3><p>No exclusive tie to any bank or fund. We map your requirement across every channel we run and recommend the one that actually fits.</p></div>
+        <div class="numitem reveal" style="--d:60ms"><span class="numbig">2</span><h3>An honest read, early</h3><p>You get a realistic view of what is fundable before time and fees are committed &mdash; including when the answer is to wait.</p></div>
+        <div class="numitem reveal" style="--d:120ms"><span class="numbig">3</span><h3>One team, licence to capital</h3><p>The same firm that handles your trade licence, visas and bank account structures the funding.</p></div>
+        <div class="numitem reveal" style="--d:180ms"><span class="numbig">4</span><h3>Channels run in parallel</h3><p>Banks, NBFIs and private credit funds are approached together, so the file creates competition rather than waiting in one queue.</p></div>
+        <div class="numitem reveal" style="--d:240ms"><span class="numbig">5</span><h3>Through to term sheet</h3><p>We stay on the file past the introduction &mdash; information memorandum, lender mapping, and the follow-ups that get a deal signed.</p></div>
+        <div class="numitem reveal" style="--d:300ms"><span class="numbig">6</span><h3>Nothing hidden</h3><p>What the raise will cost, what it will not achieve, and which lender is likely to say no &mdash; before you spend a month finding out.</p></div>
       </div>
     </div>
   </section>
 
-<section class="section section--paper" id="reviews">
+  <!-- 6. REVIEWS ----------------------------------------------------------- -->
+  <section class="section section--ink" id="reviews">
     <div class="shell">
       <div class="sec-head sec-head--center">
         <p class="kicker">Reviews</p>
@@ -268,6 +355,27 @@
     </div>
   </section>
 
+  <!-- 7. FAQs -------------------------------------------------------------- -->
+  <section class="section" id="faqs">
+    <div class="shell">
+      <div class="sec-head sec-head--center">
+        <p class="kicker">FAQ's</p>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Do you lend the money yourselves?</summary><p>No. We are an arranger and advisor &mdash; we introduce, structure and negotiate. Every facility is issued by the bank, non-banking financial institution or credit fund, at that institution&rsquo;s discretion and under its own credit and compliance checks.</p></details>
+        <details><summary>What does a first conversation cost?</summary><p>Nothing. The diagnostic call is free, and we will tell you there whether the raise is realistic before anyone commits time or fees.</p></details>
+        <details><summary>How long does a facility take to arrange?</summary><p>It depends on the channel and on how complete the file is. Non-bank lenders decide fastest; bank facilities run to a credit committee calendar. We give you a timetable at diagnostic rather than a promise.</p></details>
+        <details><summary>What will lenders ask us for?</summary><p>Audited or management financials, recent bank statements, the trade licence and ownership documents, and evidence behind the numbers &mdash; the order book, the debtor ledger or the asset being financed.</p></details>
+        <details><summary>A bank has already declined us. Is that the end of it?</summary><p>Often not. A decline is usually about how the file was presented or which lender it went to. We read the numbers again and, where the business is fundable, take it to institutions whose mandate actually fits.</p></details>
+        <details><summary>Is the funding estimator a credit decision?</summary><p>No. It is coarse arithmetic on two inputs, meant to start a conversation. Real limits depend on coverage, debtor quality, security and the lender&rsquo;s current appetite.</p></details>
+        <details><summary>Do you work with the company setup side of SKY?</summary><p>Yes. Most of our clients come through it. Your licence, visas, accounts and funding sit with one team, so nothing has to be explained twice.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
 <section class="fin-contact" id="contact">
   <div class="shell fin-contact__grid fin-contact__grid--links">
 
@@ -278,27 +386,18 @@
         <details class="ql-group">
           <summary>Core Services</summary>
           <div class="ql-sub">
-            <a href="fin-bank-accounts.html">SME/ Corporate Bank Account</a>
-            <a href="fin-bank-lending.html">SME/ Business Loan</a>
-            <a href="fin-private-credit.html">Private Funding/ Lending</a>
+            <a href="fin-bank-accounts.html">Corporate Bank Account</a>
+            <a href="fin-bank-lending.html">SME / Business Loan</a>
+            <a href="fin-working-capital.html">Working Capital</a>
             <a href="fin-nbfi-lending.html">NBFI Lending</a>
-            <!-- Mirrors the header nav, where Short-Term Funding sits inside
-                 Core Services rather than beside it. -->
-            <details class="ql-group ql-group--nested">
-              <summary>Short-Term Funding</summary>
-              <div class="ql-sub">
-                <a href="fin-bridge-finance.html">Short-Term Funding</a>
-                <a href="fin-working-capital.html">Working Capital</a>
-                <a href="fin-bill-discounting.html">Bill Discounting</a>
-              </div>
-            </details>
+            <a href="fin-private-credit.html">Private Funding / Lending</a>
+            <a href="fin-bill-discounting.html">Bill Discounting</a>
           </div>
         </details>
         <details class="ql-group">
           <summary>Engagement</summary>
           <div class="ql-sub">
             <a href="fin-process.html">Capital Raising Execution Plan</a>
-            <a href="fin-assessment.html">Capital Assessment</a>
             <a href="banking-services.html#estimator">Funding Estimator</a>
             <a href="banking-services.html#compliance">Regulatory Position</a>
           </div>
@@ -312,7 +411,7 @@
       <div><b>Phone / Telephone:</b><br><a href="tel:+971558353283">+971 55 835 3283</a> / <a href="tel:+97167011555">+971 6 701 1555</a></div>
       <div><b>Email:</b><br><a href="mailto:finance@sky-corporateservices.com">finance@sky-corporateservices.com</a></div>
       <div><b>Website:</b><br><a href="https://sky-corporateservices.com" target="_blank" rel="noopener">www.sky-corporateservices.com</a></div>
-      <div><b>Office:</b><br>Premises Number: B.C. 1308706<br>Building Name: Ajman Free Zone C1 Building<br>Business District: Ajman Free Zone<br>PO. Box : 932<br>United Arab Emirates</div>
+      <div class="office"><b>Office:</b><br>Premises Number: B.C. 1308706<br>Building Name: Ajman Free Zone C1 Building<br>Business District: Ajman Free Zone<br>PO. Box : 932<br>United Arab Emirates</div>
       <!-- Social links — replace each href="#" with the real profile URL -->
       <div class="socials" aria-label="Follow SKY Corporate Services">
         <a class="soc soc--youtube" href="https://youtube.com/@sky_corporate_services?si=qz90fH1tnREBSP6X" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
@@ -363,13 +462,13 @@
         <input name="company" placeholder="Company name" required>
         <input name="email" type="email" placeholder="E-mail" required>
         <div class="hf-phone"><span class="hf-cc">&#127462;&#127466; +971</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Your phone" required></div>
-        <select name="facility" aria-label="What you need">
-          <option>SME / Corporate Bank Account</option>
+        <select name="facility" aria-label="What you need" required>
+          <option value="" disabled selected>Select a service</option>
+          <option>Corporate Bank Account</option>
           <option>SME / Business Loan</option>
-          <option>Private Funding / Lending</option>
-          <option>NBFI Finance</option>
-          <option>Short-Term Funding</option>
           <option>Working Capital</option>
+          <option>NBFI Lending</option>
+          <option>Private Funding / Lending</option>
           <option>Bill Discounting</option>
         </select>
         <textarea name="enquiry" placeholder="Target size, purpose of the raise, closing date&hellip;" rows="3"></textarea>
@@ -381,7 +480,7 @@
 </div>
 
 <script src="../js/sky-success.js?v=3" defer></script>
-  <script src="../js/financial.js?v=10" defer></script>
+  <script src="../js/financial.js?v=13" defer></script>
   <script src="../js/vendor/lenis.min.js?v=1" defer></script>
   <script src="../js/sky-anim.js?v=10" defer></script>
 <script src="../js/sky-bot.js?v=3" defer></script>

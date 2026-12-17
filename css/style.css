@@ -472,6 +472,7 @@ a { color: inherit; }
 .contact-list a { color: var(--mist); text-decoration: none; border-bottom: 1px dashed rgba(242,200,121,0.35); }
 .contact-list a:hover { color: var(--gold); }
 .contact-list strong { color: #fff; font-weight: 700; }
+.contact-list .office { color: #fff; }
 
 .btn-wa {
   display: inline-flex; align-items: center; gap: 10px;
