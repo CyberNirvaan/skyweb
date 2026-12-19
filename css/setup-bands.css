@@ -1,3 +1,12 @@
+/* ONE RATIO: the site is drawn at 1440px and scaled to the window by
+   js/one-ratio.js, so every screen wider than a phone shows the same
+   composition. Two consequences live in this file:
+     - vw/vh are written as calc(N * var(--vw)) / var(--vh): CSS zoom does not
+       scale viewport units, the variables do.
+     - every breakpoint above 768px was narrowed to 767.98px, because a media
+       query still tests the real window and would otherwise rearrange the
+       layout on a laptop or tablet. Those rules are the phone layout now. */
+:root{--vw:1vw;--vh:1vh}
 /* ============================================================================
    SKY Company Start Up pages — vector decoration on the colour bands
    (gold offer band, blue bands, white bands, dark contact band).
@@ -60,7 +69,7 @@
 section.alt.deco-band,.vat-band.deco-band{overflow:hidden}
 /* the Company License band on the main Company Setup page ends in long text,
    so it gets extra room at the foot for the bottom ribbons */
-#company-license{padding-bottom:clamp(110px,11vw,160px)}
+#company-license{padding-bottom:clamp(110px,calc(11 * var(--vw)),160px)}
 
 
 /* soft light pools so the gradient feels lit rather than flat */
@@ -97,9 +106,9 @@ section.alt.deco-band,.vat-band.deco-band{overflow:hidden}
   position:absolute;width:180px;height:120px;
   background:radial-gradient(rgba(217,228,255,.45) 1.2px,transparent 1.7px) 0 0/16px 16px;
 }
-.lic-deco .lic-dots--tl{left:clamp(16px,4vw,56px);top:40px;
+.lic-deco .lic-dots--tl{left:clamp(16px,calc(4 * var(--vw)),56px);top:40px;
   -webkit-mask:linear-gradient(135deg,#000 20%,transparent 85%);mask:linear-gradient(135deg,#000 20%,transparent 85%)}
-.lic-deco .lic-dots--br{right:clamp(24px,8vw,140px);bottom:56px;
+.lic-deco .lic-dots--br{right:clamp(24px,calc(8 * var(--vw)),140px);bottom:56px;
   background-image:radial-gradient(rgba(230,180,90,.55) 1.2px,transparent 1.7px);
   -webkit-mask:linear-gradient(315deg,#000 20%,transparent 85%);mask:linear-gradient(315deg,#000 20%,transparent 85%)}
 
@@ -132,7 +141,7 @@ section.alt.deco-band,.vat-band.deco-band{overflow:hidden}
 .contact-deco .ct-star{right:-150px;bottom:-150px;width:520px;height:520px;opacity:.09;animation:bdSpin 140s linear infinite}
 .contact-deco .ct-arcs{left:0;top:0;width:min(520px,70%);height:auto;opacity:.12}
 .contact-deco .ct-dots{
-  position:absolute;right:clamp(16px,5vw,80px);top:48px;width:150px;height:110px;
+  position:absolute;right:clamp(16px,calc(5 * var(--vw)),80px);top:48px;width:150px;height:110px;
   background:radial-gradient(rgba(230,180,90,.45) 1.1px,transparent 1.6px) 0 0/15px 15px;
   -webkit-mask:linear-gradient(225deg,#000 15%,transparent 85%);
           mask:linear-gradient(225deg,#000 15%,transparent 85%);
@@ -160,7 +169,7 @@ section.alt.deco-band,.vat-band.deco-band{overflow:hidden}
 .wht-deco .wht-waves .w3{stroke:rgba(230,180,90,.55)}
 .wht-deco .wht-star{right:-130px;top:-130px;width:400px;height:400px;opacity:.08;color:#0B3BD6;animation:bdSpin 130s linear infinite}
 .wht-deco .wht-dots{
-  position:absolute;right:clamp(120px,16vw,260px);top:34px;width:170px;height:110px;
+  position:absolute;right:clamp(120px,calc(16 * var(--vw)),260px);top:34px;width:170px;height:110px;
   background:radial-gradient(rgba(11,59,214,.22) 1.2px,transparent 1.7px) 0 0/16px 16px;
   -webkit-mask:linear-gradient(225deg,#000 20%,transparent 85%);mask:linear-gradient(225deg,#000 20%,transparent 85%);
 }
@@ -190,14 +199,14 @@ section.alt.deco-band,.vat-band.deco-band{overflow:hidden}
 
 .pg-deco .pg-rings{
   right:min(-150px,-8vw);top:min(-150px,-8vw);
-  width:clamp(520px,58vw,860px);height:clamp(520px,58vw,860px);
+  width:clamp(520px,calc(58 * var(--vw)),860px);height:clamp(520px,calc(58 * var(--vw)),860px);
 }
 .pg-deco .pg-rings circle{fill:none;stroke:#fff;vector-effect:non-scaling-stroke}
 .pg-deco .pg-rings .dash{stroke-dasharray:2 7}
 .pg-deco .pg-rings .ring-spin{transform-box:fill-box;transform-origin:center;animation:bdSpin 90s linear infinite}
 .pg-deco .pg-rings .gold{stroke:#E6B45A}
 
-.pg-deco .pg-waves{left:0;width:100%;height:min(260px,30vh)}
+.pg-deco .pg-waves{left:0;width:100%;height:min(260px,calc(30 * var(--vh)))}
 .pg-deco .pg-waves--top{top:0;opacity:.7}
 .pg-deco .pg-waves--bottom{bottom:0}
 .pg-deco .pg-waves .w1{stroke:rgba(255,255,255,.28)}
@@ -206,19 +215,19 @@ section.alt.deco-band,.vat-band.deco-band{overflow:hidden}
 
 .pg-deco .pg-star{
   left:clamp(-220px,-12vw,-110px);bottom:clamp(-220px,-12vw,-110px);
-  width:clamp(360px,42vw,620px);height:clamp(360px,42vw,620px);
+  width:clamp(360px,calc(42 * var(--vw)),620px);height:clamp(360px,calc(42 * var(--vw)),620px);
   opacity:.13;animation:bdSpin 150s linear infinite reverse;
 }
 
-.pg-deco .pg-arcs{right:0;bottom:0;width:min(520px,42vw);height:auto;opacity:.14}
+.pg-deco .pg-arcs{right:0;bottom:0;width:min(520px,calc(42 * var(--vw)));height:auto;opacity:.14}
 
 .pg-deco .pg-dots{
   position:absolute;width:200px;height:140px;
   background:radial-gradient(rgba(217,228,255,.4) 1.2px,transparent 1.7px) 0 0/16px 16px;
 }
-.pg-deco .pg-dots--tl{left:clamp(16px,4vw,56px);top:clamp(90px,12vh,150px);
+.pg-deco .pg-dots--tl{left:clamp(16px,calc(4 * var(--vw)),56px);top:clamp(90px,calc(12 * var(--vh)),150px);
   -webkit-mask:linear-gradient(135deg,#000 20%,transparent 85%);mask:linear-gradient(135deg,#000 20%,transparent 85%)}
-.pg-deco .pg-dots--br{right:clamp(24px,8vw,140px);bottom:clamp(60px,10vh,120px);
+.pg-deco .pg-dots--br{right:clamp(24px,calc(8 * var(--vw)),140px);bottom:clamp(60px,calc(10 * var(--vh)),120px);
   background-image:radial-gradient(rgba(230,180,90,.5) 1.2px,transparent 1.7px);
   -webkit-mask:linear-gradient(315deg,#000 20%,transparent 85%);mask:linear-gradient(315deg,#000 20%,transparent 85%)}
 
@@ -228,5 +237,5 @@ section.alt.deco-band,.vat-band.deco-band{overflow:hidden}
 
 @media(max-width:760px){
   .pg-deco .pg-dots--br{display:none}
-  .pg-deco .pg-arcs{width:70vw;opacity:.1}
+  .pg-deco .pg-arcs{width:calc(70 * var(--vw));opacity:.1}
 }

@@ -1,3 +1,12 @@
+/* ONE RATIO: the site is drawn at 1440px and scaled to the window by
+   js/one-ratio.js, so every screen wider than a phone shows the same
+   composition. Two consequences live in this file:
+     - vw/vh are written as calc(N * var(--vw)) / var(--vh): CSS zoom does not
+       scale viewport units, the variables do.
+     - every breakpoint above 768px was narrowed to 767.98px, because a media
+       query still tests the real window and would otherwise rearrange the
+       layout on a laptop or tablet. Those rules are the phone layout now. */
+:root{--vw:1vw;--vh:1vh}
 /* ============================================================
    SKY Corporate Services — "Twilight Ascent over Dubai"
    Palette: midnight navy / steel blue / amber dusk / gold / logo green
@@ -27,7 +36,7 @@
   --font-display: 'Marcellus', 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
   --font-body: 'Manrope', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --shell: min(1200px, 92vw);
+  --shell: min(1200px, calc(92 * var(--vw)));
   --radius: 18px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -106,7 +115,7 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 18px clamp(18px, 4vw, 44px);
+  padding: 18px clamp(18px, calc(4 * var(--vw)), 44px);
   background: #FDFDFF;             /* solid white, matching the services pages' bar */
   border-bottom: 1px solid rgba(10,26,47,0.10);
 }
@@ -115,7 +124,7 @@ a { color: inherit; }
 .logo-link img {
   height: 116px;                    /* bigger logo, per brief */
   width: auto;
-  max-width: min(40vw, 340px);      /* never crowd the bar on narrow screens */
+  max-width: min(calc(40 * var(--vw)), 340px);      /* never crowd the bar on narrow screens */
   object-fit: contain;              /* whole lockup always visible, never cropped */
   display: block;
   /* original artwork, shown as-is — its white ground melts into the white bar */
@@ -157,7 +166,7 @@ a { color: inherit; }
 .hero {
   position: relative;
   text-align: center;
-  padding: clamp(64px, 12vh, 130px) 20px clamp(40px, 8vh, 80px);
+  padding: clamp(64px, calc(12 * var(--vh)), 130px) 20px clamp(40px, calc(8 * var(--vh)), 80px);
 }
 .hero .eyebrow {
   font-size: 0.72rem;
@@ -169,7 +178,7 @@ a { color: inherit; }
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  font-size: clamp(2.6rem, calc(7 * var(--vw)), 5.6rem);
   line-height: 1.02;
   letter-spacing: 0.04em;
   color: #fff;
@@ -179,7 +188,7 @@ a { color: inherit; }
 .hero .tagline {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+  font-size: clamp(1.05rem, calc(2.2 * var(--vw)), 1.5rem);
   color: var(--mist);
   margin-top: 16px;
   letter-spacing: 0.02em;
@@ -187,7 +196,7 @@ a { color: inherit; }
 
 /* Signature: the gold ascent line + arrowhead */
 .ascent {
-  --w: min(360px, 60vw);
+  --w: min(360px, calc(60 * var(--vw)));
   width: var(--w);
   height: 70px;
   margin: 34px auto 0;
@@ -242,7 +251,7 @@ a { color: inherit; }
 .services {
   width: var(--shell);
   margin: 0 auto;
-  padding: clamp(30px, 6vh, 60px) 0 clamp(80px, 12vh, 120px);
+  padding: clamp(30px, calc(6 * var(--vh)), 60px) 0 clamp(80px, calc(12 * var(--vh)), 120px);
 }
 .section-head { text-align: center; margin-bottom: 46px; }
 .section-head .kicker {
@@ -254,7 +263,7 @@ a { color: inherit; }
 .section-head h2 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-size: clamp(1.8rem, calc(4 * var(--vw)), 2.7rem);
   color: #fff;
   margin-top: 10px;
   letter-spacing: 0.03em;
@@ -263,8 +272,10 @@ a { color: inherit; }
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  max-width: 940px;
+  margin-inline: auto;
 }
 
 .service-card {
@@ -294,7 +305,7 @@ a { color: inherit; }
 /* card image */
 .service-card .thumb {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 .service-card .thumb img {
@@ -322,7 +333,7 @@ a { color: inherit; }
 
 /* card body */
 .service-card .body {
-  padding: 22px 24px 26px;
+  padding: 18px 20px 22px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -330,7 +341,7 @@ a { color: inherit; }
 .service-card h3 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   letter-spacing: 0.06em;
   color: #fff;
   text-transform: uppercase;
@@ -396,7 +407,7 @@ a { color: inherit; }
   width: var(--shell);
   max-width: 900px;
   margin: 0 auto;
-  padding: clamp(48px, 8vh, 90px) 0 clamp(90px, 14vh, 130px);
+  padding: clamp(48px, calc(8 * var(--vh)), 90px) 0 clamp(90px, calc(14 * var(--vh)), 130px);
 }
 .back-link {
   display: inline-flex; align-items: center; gap: 8px;
@@ -415,7 +426,7 @@ a { color: inherit; }
 .page h1 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-size: clamp(2rem, calc(5 * var(--vw)), 3.2rem);
   color: #fff;
   letter-spacing: 0.03em;
 }
@@ -430,7 +441,7 @@ a { color: inherit; }
   background: rgba(14,41,73,0.5);
   border: 1px solid rgba(201,217,236,0.16);
   border-radius: var(--radius);
-  padding: clamp(24px, 4vw, 36px);
+  padding: clamp(24px, calc(4 * var(--vw)), 36px);
   margin-top: 24px;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -568,7 +579,7 @@ a { color: inherit; }
   content: "";
   position: absolute;
   left: 50%; top: 38%;
-  width: min(620px, 82vw); height: 320px;
+  width: min(620px, calc(82 * var(--vw))); height: 320px;
   transform: translate(-50%, -50%);
   background: radial-gradient(ellipse at center, rgba(233,169,77,0.28), transparent 68%);
   filter: blur(10px);
@@ -633,7 +644,7 @@ a { color: inherit; }
 .stats-band {
   width: var(--shell);
   margin: 0 auto;
-  padding: clamp(20px, 5vh, 40px) 0;
+  padding: clamp(20px, calc(5 * var(--vh)), 40px) 0;
 }
 .stats-grid {
   display: grid;
@@ -658,7 +669,7 @@ a { color: inherit; }
 }
 .stat .stat-num {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+  font-size: clamp(2.2rem, calc(4.4 * var(--vw)), 3.2rem);
   line-height: 1;
   color: var(--gold);
   display: flex;
@@ -692,13 +703,13 @@ a { color: inherit; }
 /* ---- CTA band ---- */
 .cta-band {
   width: var(--shell);
-  margin: 0 auto clamp(70px, 12vh, 110px);
+  margin: 0 auto clamp(70px, calc(12 * var(--vh)), 110px);
 }
 .cta-inner {
   position: relative;
   overflow: hidden;
   text-align: center;
-  padding: clamp(40px, 7vw, 70px) clamp(24px, 5vw, 60px);
+  padding: clamp(40px, calc(7 * var(--vw)), 70px) clamp(24px, calc(5 * var(--vw)), 60px);
   border-radius: calc(var(--radius) + 6px);
   background: linear-gradient(135deg, rgba(30,77,139,0.55), rgba(10,26,47,0.6));
   border: 1px solid rgba(242,200,121,0.28);
@@ -726,14 +737,14 @@ a { color: inherit; }
 .cta-inner h2 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.7rem, 3.6vw, 2.6rem);
+  font-size: clamp(1.7rem, calc(3.6 * var(--vw)), 2.6rem);
   color: #fff;
   letter-spacing: .02em;
 }
 .cta-inner p { color: var(--mist); margin: 12px auto 26px; max-width: 52ch; }
 
 /* ---- Responsive for new pieces ---- */
-@media (max-width: 860px) {
+@media (max-width:767.98px) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 420px) {
@@ -745,8 +756,8 @@ a { color: inherit; }
 /* ============================================================
    COMPANY START UP page (Meydan Free Zone) — original build
    ============================================================ */
-.wide-page { width: var(--shell); margin: 0 auto; padding: clamp(40px,7vh,80px) 0 clamp(70px,11vh,110px); }
-.block { margin-top: clamp(44px, 8vh, 78px); }
+.wide-page { width: var(--shell); margin: 0 auto; padding: clamp(40px,calc(7 * var(--vh)),80px) 0 clamp(70px,calc(11 * var(--vh)),110px); }
+.block { margin-top: clamp(44px, calc(8 * var(--vh)), 78px); }
 .lede-center { max-width: 72ch; margin: 16px auto 0; text-align: center; color: var(--mist); font-size: 1.1rem; }
 
 .badge-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
@@ -814,19 +825,19 @@ a { color: inherit; }
 /* ============================================================
    Downtown Dubai showcase band (homepage)
    ============================================================ */
-.showcase { width: var(--shell); margin: 0 auto; padding: clamp(18px,4vh,38px) 0; }
+.showcase { width: var(--shell); margin: 0 auto; padding: clamp(18px,calc(4 * var(--vh)),38px) 0; }
 .showcase-frame {
   position: relative; border-radius: calc(var(--radius) + 6px); overflow: hidden;
   border: 1px solid rgba(242,200,121,0.28); box-shadow: 0 26px 60px rgba(0,0,0,0.45);
 }
 .showcase-frame img {
-  width: 100%; height: clamp(260px, 46vh, 520px); object-fit: cover; display: block;
+  width: 100%; height: clamp(260px, calc(46 * var(--vh)), 520px); object-fit: cover; display: block;
   transition: transform 8s ease;
 }
 .showcase-frame:hover img { transform: scale(1.06); }
 .showcase-frame .cap {
   position: absolute; left: 0; right: 0; bottom: 0;
-  padding: clamp(24px,5vw,48px);
+  padding: clamp(24px,calc(5 * var(--vw)),48px);
   background: linear-gradient(180deg, transparent, rgba(6,17,33,0.85));
 }
 .showcase-frame .cap .kicker {
@@ -834,7 +845,7 @@ a { color: inherit; }
 }
 .showcase-frame .cap h2 {
   font-family: var(--font-display); font-weight: 400; color: #fff;
-  font-size: clamp(1.5rem, 3.4vw, 2.4rem); margin-top: 8px; text-shadow: 0 6px 24px rgba(0,0,0,0.5);
+  font-size: clamp(1.5rem, calc(3.4 * var(--vw)), 2.4rem); margin-top: 8px; text-shadow: 0 6px 24px rgba(0,0,0,0.5);
 }
 .showcase-frame .cap p { color: var(--mist); margin-top: 8px; max-width: 52ch; }
 
@@ -894,14 +905,14 @@ a { color: inherit; }
   flex-direction: column;
   justify-content: center;
   gap: 3px;
-  margin-left: clamp(10px, 1.4vw, 20px);
+  margin-left: clamp(10px, calc(1.4 * var(--vw)), 20px);
   min-width: 0;
 }
 .brand-name {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(0.95rem, 1.75vw, 1.55rem);
+  font-size: clamp(0.95rem, calc(1.75 * var(--vw)), 1.55rem);
   line-height: 1.14;
   letter-spacing: 0.02em;
   color: var(--ink);              /* was #fff — the bar is white now */
@@ -912,14 +923,14 @@ a { color: inherit; }
   margin: 0;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(0.68rem, 0.92vw, 0.86rem);
+  font-size: clamp(0.68rem, calc(0.92 * var(--vw)), 0.86rem);
   letter-spacing: 0.04em;
   color: var(--gold-mid);         /* golden, deepened so it reads on the white bar */
   white-space: nowrap;
 }
 /* the gold ascent line, sitting under the tagline inside the bar */
 .brand-text .ascent {
-  --w: clamp(150px, 17vw, 240px);
+  --w: clamp(150px, calc(17 * var(--vw)), 240px);
   width: var(--w);
   height: 26px;
   margin: 2px 0 0;
@@ -931,7 +942,7 @@ a { color: inherit; }
 }
 .brand-text .ascent circle { r: 7; fill: var(--sage-dk); }
 /* below this the bar runs out of room — logo alone carries the brand */
-@media (max-width: 1040px) { .brand-text { display: none; } }
+@media (max-width:767.98px) { .brand-text { display: none; } }
 
 /* --- First screen ends at the Explore Services button --- */
 :root { --header-h: 153px; }                       /* logo 116 + 18px padding x2 + 1px border */
@@ -939,22 +950,22 @@ a { color: inherit; }
 @media (max-width: 420px) { :root { --header-h: 105px; } }   /* logo 68  */
 
 body.home .hero {
-  /* 100vh resolves to the LARGE viewport on mobile, so the scroll cue stays
+  /* calc(100 * var(--vh)) resolves to the LARGE viewport on mobile, so the scroll cue stays
      below the fold even while the browser chrome is showing */
-  min-height: calc(100vh - var(--header-h));
+  min-height: calc(calc(100 * var(--vh)) - var(--header-h));
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: clamp(20px, 4vh, 44px);
-  padding-bottom: clamp(20px, 4vh, 44px);
+  padding-top: clamp(20px, calc(4 * var(--vh)), 44px);
+  padding-bottom: clamp(20px, calc(4 * var(--vh)), 44px);
 }
-.scroll-cue-wrap { text-align: center; padding: clamp(18px, 4vh, 36px) 20px 0; }
+.scroll-cue-wrap { text-align: center; padding: clamp(18px, calc(4 * var(--vh)), 36px) 20px 0; }
 
 /* --- About / Contact panels living on the home page --- */
 .home-panel {
   width: var(--shell);
   margin: 0 auto;
-  padding: clamp(30px, 6vh, 60px) 0 clamp(40px, 7vh, 70px);
+  padding: clamp(30px, calc(6 * var(--vh)), 60px) 0 clamp(40px, calc(7 * var(--vh)), 70px);
   /* header clearance now comes from html{scroll-padding-top} — see the top of this file */
 }
 .panel-grid {
@@ -969,7 +980,7 @@ body.home .hero {
    A second head inside the same panel needs air above it, and the numbered
    solution cards carry a pictogram in the heading. The mark is decorative
    (aria-hidden in the markup), so it only has to sit on the baseline nicely. */
-.section-head.solutions-head { margin-top: clamp(48px, 6vw, 76px); }
+.section-head.solutions-head { margin-top: clamp(48px, calc(6 * var(--vw)), 76px); }
 .sol-mark {
   display: inline-block;
   margin-right: 10px;
@@ -1032,8 +1043,8 @@ body.home .hero {
 
 /* On a short viewport a full 1.5in would slide the buttons up under the
    sticky bar, so the lift eases back rather than hiding them. */
-@media (max-height:760px){ .hero .hero-cta{ transform:translateY(-0.9in) } }
-@media (max-height:620px){ .hero .hero-cta{ transform:translateY(-0.4in) } }
+@media (max-width:767.98px) and (max-height:760px){ .hero .hero-cta{ transform:translateY(-0.9in) } }
+@media (max-width:767.98px) and (max-height:620px){ .hero .hero-cta{ transform:translateY(-0.4in) } }
 
 /* --- "Explore Services" pull-up ------------------------------------------
    Clicking Explore Services draws the three service cards up from below, and
@@ -1075,7 +1086,7 @@ body.home .hero {
 /* --- 4. brand lockup: no arrow, logo blue + logo green, a size up --------- */
 .brand-text{ gap:5px }
 .brand-name{
-  font-size:clamp(1.18rem,2.25vw,2.05rem);
+  font-size:clamp(1.18rem,calc(2.25 * var(--vw)),2.05rem);
   color:var(--logo-blue);
   -webkit-text-stroke:.6px var(--logo-blue);
 }
@@ -1084,15 +1095,15 @@ body.home .hero {
   -webkit-text-stroke:.6px var(--logo-blue);
 }
 .brand-tag{
-  font-size:clamp(.84rem,1.22vw,1.12rem);
+  font-size:clamp(.84rem,calc(1.22 * var(--vw)),1.12rem);
   color:var(--logo-green);
   font-weight:600;
 }
 
 /* --- 1. the hero buttons sit just above the middle of the picture --------- */
 .hero .hero-cta{ transform:translateY(-60px) }
-@media (max-height:760px){ .hero .hero-cta{ transform:translateY(-26px) } }
-@media (max-height:620px){ .hero .hero-cta{ transform:translateY(-12px) } }
+@media (max-width:767.98px) and (max-height:760px){ .hero .hero-cta{ transform:translateY(-26px) } }
+@media (max-width:767.98px) and (max-height:620px){ .hero .hero-cta{ transform:translateY(-12px) } }
 
 /* --- 2. a brighter, richer, punchier backdrop ----------------------------- */
 body.home::before{
@@ -1168,8 +1179,8 @@ body.home::after{
 
 /* --- Hero buttons: nudged a little further up ---------------------------- */
 .hero .hero-cta{ transform:translateY(-88px) }
-@media (max-height:760px){ .hero .hero-cta{ transform:translateY(-42px) } }
-@media (max-height:620px){ .hero .hero-cta{ transform:translateY(-22px) } }
+@media (max-width:767.98px) and (max-height:760px){ .hero .hero-cta{ transform:translateY(-42px) } }
+@media (max-width:767.98px) and (max-height:620px){ .hero .hero-cta{ transform:translateY(-22px) } }
 
 /* Phone, email and website contact links in brand gold. */
 .contact-list a[href^="tel:"],
@@ -1177,7 +1188,7 @@ body.home::after{
 .contact-list a[href^="https://sky-corporateservices.com"]{ color:var(--gold); border-bottom-color:rgba(242,200,121,.45) }
 
 /* Terms / Privacy Policy links in the band, in place of the tagline */
-.foot-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(24px,4vw,52px);margin-left:auto}
+.foot-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(24px,calc(4 * var(--vw)),52px);margin-left:auto}
 .foot-legal a{
   position:relative;padding:4px 0;border:0;text-decoration:none;
   color:#FFFFFF;font-size:.92rem;font-weight:500;letter-spacing:.01em;transition:color .2s;
@@ -1202,7 +1213,7 @@ body.home::after{
 .legal-toc a{color:var(--mist);text-decoration:none;border-bottom:1px dashed rgba(242,200,121,.3);transition:color .2s,border-color .2s}
 .legal-toc a:hover{color:var(--gold);border-color:var(--gold)}
 .card-panel.legal-doc section + section{margin-top:30px;padding-top:26px;border-top:1px solid rgba(201,217,236,.12)}
-.card-panel.legal-doc h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.12rem,2vw,1.3rem);
+.card-panel.legal-doc h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.12rem,calc(2 * var(--vw)),1.3rem);
   color:#fff;letter-spacing:.02em;margin:0 0 12px;scroll-margin-top:calc(var(--header-h,111px) + 20px)}
 .card-panel.legal-doc h2 .num{color:var(--gold);margin-right:6px}
 .card-panel.legal-doc p{color:var(--mist)}

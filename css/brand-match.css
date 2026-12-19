@@ -1,13 +1,22 @@
+/* ONE RATIO: the site is drawn at 1440px and scaled to the window by
+   js/one-ratio.js, so every screen wider than a phone shows the same
+   composition. Two consequences live in this file:
+     - vw/vh are written as calc(N * var(--vw)) / var(--vh): CSS zoom does not
+       scale viewport units, the variables do.
+     - every breakpoint above 768px was narrowed to 767.98px, because a media
+       query still tests the real window and would otherwise rearrange the
+       layout on a laptop or tablet. Those rules are the phone layout now. */
+:root{--vw:1vw;--vh:1vh}
 /* ==========================================================================
    Brand lockup — matched to the main homepage top bar.
 
    The homepage (css/style.css) renders the logo at 92px with the wordmark in
-   Marcellus at clamp(1.18rem,2.25vw,2.05rem), filled with a metallic blue
+   Marcellus at clamp(1.18rem,calc(2.25 * var(--vw)),2.05rem), filled with a metallic blue
    gradient sampled from the logo artwork, and the line beneath it in the
    logo's green.
 
    The two sub-sites had their own smaller scales — Company Setup used a fixed
-   1.16rem wordmark with a 100px logo, Financial used clamp(.92rem,1.42vw,1.3rem)
+   1.16rem wordmark with a 100px logo, Financial used clamp(.92rem,calc(1.42 * var(--vw)),1.3rem)
    with a 46px logo. This file brings both onto the homepage's scale and fill.
 
    Loaded AFTER startup.css / financial.css so these rules win. Colours are
@@ -35,7 +44,7 @@ header.top img.logo,
 .brand__name {
   font-family: 'Marcellus', Georgia, 'Times New Roman', serif;
   font-weight: 700;
-  font-size: clamp(1.18rem, 2.25vw, 2.05rem);
+  font-size: clamp(1.18rem, calc(2.25 * var(--vw)), 2.05rem);
   line-height: 1.14;
   letter-spacing: 0.02em;
   color: #002ED9;
@@ -67,7 +76,7 @@ header.top img.logo,
 .brand-lockup .bl-sub,
 .brand__sub {
   font-family: 'Marcellus', Georgia, 'Times New Roman', serif;
-  font-size: clamp(0.84rem, 1.22vw, 1.12rem);
+  font-size: clamp(0.84rem, calc(1.22 * var(--vw)), 1.12rem);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: none;
@@ -76,7 +85,7 @@ header.top img.logo,
 }
 
 /* ---- Keep it sane on smaller screens ----------------------------------- */
-@media (max-width: 940px) {
+@media (max-width:767.98px) {
   header.top img.logo,
   .brand__logo { height: 66px; }
   .fin-header__bar { min-height: 84px; }
@@ -92,7 +101,7 @@ header.top img.logo,
    ========================================================================== */
 .hero-bg .brandname,
 .hero-bg.hero--home .brandname {
-  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-size: clamp(2.1rem, calc(4.4 * var(--vw)), 3.4rem);
 }
 
 /* ==========================================================================
@@ -109,7 +118,7 @@ header.top .wrap { gap: 8px; }
 .brand-lock { gap: 10px; }
 nav.svc > .item > a { padding-left: 7px; padding-right: 7px; }
 
-@media (max-width: 1280px) {
+@media (max-width:767.98px) {
   .brand-lockup { display: none; }
 }
 
@@ -118,7 +127,7 @@ nav.svc > .item > a { padding-left: 7px; padding-right: 7px; }
 .fin-header__bar { gap: 12px; }
 .fin-nav a { padding-left: 6px; padding-right: 6px; }
 
-@media (max-width: 1280px) {
+@media (max-width:767.98px) {
   .brand__text { display: none; }
 }
 
@@ -155,7 +164,7 @@ nav.svc > .item > a { padding-left: 7px; padding-right: 7px; }
   box-shadow: 0 16px 32px rgba(230, 180, 90, 0.52);
   filter: brightness(1.03);
 }
-@media (max-width: 820px) {
+@media (max-width:767.98px) {
   .fin-header .top-phone span { display: none; }
   .fin-header .top-phone { padding: 9px 11px; }
 }
@@ -165,8 +174,8 @@ nav.svc > .item > a { padding-left: 7px; padding-right: 7px; }
    wordmark size that overflows, so the nav and CTA give up the space instead
    of the brand lockup. */
 /* The header bar sits in a 1200px .shell while the Company Setup bar spans
-   min(1400px,97vw). That 200px is the whole shortfall, so the bar matches it. */
-.fin-header__bar { width: min(1400px, 97vw); gap: 8px; }
+   min(1400px,calc(97 * var(--vw))). That 200px is the whole shortfall, so the bar matches it. */
+.fin-header__bar { width: min(1400px, calc(97 * var(--vw))); gap: 8px; }
 .fin-nav { gap: 0; }
 .fin-nav a {
   padding-left: 4px;
@@ -244,7 +253,7 @@ nav.svc > .item > a { padding-left: 7px; padding-right: 7px; }
 
 /* Just above the collapse point the full-size row runs out of room, so the
    wordmark steps aside there — the same trade Company Setup makes at 1280px. */
-@media (max-width: 1365px) {
+@media (max-width:767.98px) {
   .brand__text { display: none; }
 }
 

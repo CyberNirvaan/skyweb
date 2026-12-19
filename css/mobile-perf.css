@@ -1,3 +1,12 @@
+/* ONE RATIO: the site is drawn at 1440px and scaled to the window by
+   js/one-ratio.js, so every screen wider than a phone shows the same
+   composition. Two consequences live in this file:
+     - vw/vh are written as calc(N * var(--vw)) / var(--vh): CSS zoom does not
+       scale viewport units, the variables do.
+     - every breakpoint above 768px was narrowed to 767.98px, because a media
+       query still tests the real window and would otherwise rearrange the
+       layout on a laptop or tablet. Those rules are the phone layout now. */
+:root{--vw:1vw;--vh:1vh}
 /* ==========================================================================
    MOBILE PERFORMANCE OVERRIDES
    Loaded last on every page so these rules win.
@@ -17,7 +26,7 @@
    pointer device.
    ========================================================================== */
 
-@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+@media (max-width:767.98px), (hover: none) and (pointer: coarse) {
 
   /* ---- 1. Stop the always-on decorative animations --------------------- */
   /* box-shadow pulses (repaint every frame) */
@@ -106,7 +115,7 @@
 /* ---- 2. Never zoom on focus (iOS) ---------------------------------------
    Mobile Safari zooms the whole page when a focused field is under 16px.
    The fields were 15.2px, so every tap yanked the layout about. */
-@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+@media (max-width:767.98px), (hover: none) and (pointer: coarse) {
   .sky-modal input,
   .sky-modal select,
   .sky-modal textarea,
@@ -125,7 +134,7 @@
    214px below the fold. The card is now capped to the viewport and its body
    scrolls, so the banner stays put and every field — including submit — can
    always be reached. 100dvh accounts for mobile browser chrome. */
-@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+@media (max-width:767.98px), (hover: none) and (pointer: coarse) {
   .sky-modal {
     align-items: flex-start;
     padding: 12px 0;
@@ -133,8 +142,8 @@
     -webkit-overflow-scrolling: touch;
   }
   .sky-modal__card {
-    width: min(460px, 94vw);
-    max-height: calc(100vh - 24px);
+    width: min(460px, calc(94 * var(--vw)));
+    max-height: calc(calc(100 * var(--vh)) - 24px);
     max-height: calc(100dvh - 24px);
     display: flex;
     flex-direction: column;

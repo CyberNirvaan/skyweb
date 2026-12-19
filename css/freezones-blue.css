@@ -1,3 +1,12 @@
+/* ONE RATIO: the site is drawn at 1440px and scaled to the window by
+   js/one-ratio.js, so every screen wider than a phone shows the same
+   composition. Two consequences live in this file:
+     - vw/vh are written as calc(N * var(--vw)) / var(--vh): CSS zoom does not
+       scale viewport units, the variables do.
+     - every breakpoint above 768px was narrowed to 767.98px, because a media
+       query still tests the real window and would otherwise rearrange the
+       layout on a laptop or tablet. Those rules are the phone layout now. */
+:root{--vw:1vw;--vh:1vh}
 /* ==========================================================================
    Free Zones index — blue page theme
    Scoped to body.fz-blue so it only affects services/freezones.html.
@@ -23,7 +32,7 @@ body.fz-blue .fz-pagehead .crumb a{ color:var(--blue-pale) }
 body.fz-blue .fz-pagehead .kicker{ color:var(--blue-bright) }
 body.fz-blue .fz-pagehead h1{
   color:#fff; font-family:var(--disp);
-  font-size:clamp(2rem,4.6vw,3.2rem); line-height:1.12; margin-top:8px;
+  font-size:clamp(2rem,calc(4.6 * var(--vw)),3.2rem); line-height:1.12; margin-top:8px;
 }
 body.fz-blue .fz-pagehead p.sub{ color:var(--blue-pale); max-width:70ch; margin-top:14px }
 

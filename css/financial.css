@@ -1,3 +1,12 @@
+/* ONE RATIO: the site is drawn at 1440px and scaled to the window by
+   js/one-ratio.js, so every screen wider than a phone shows the same
+   composition. Two consequences live in this file:
+     - vw/vh are written as calc(N * var(--vw)) / var(--vh): CSS zoom does not
+       scale viewport units, the variables do.
+     - every breakpoint above 768px was narrowed to 767.98px, because a media
+       query still tests the real window and would otherwise rearrange the
+       layout on a laptop or tablet. Those rules are the phone layout now. */
+:root{--vw:1vw;--vh:1vh}
 /* ============================================================================
    SKY Financial Solutions — Debt Advisory & Capital Procurement
    ----------------------------------------------------------------------------
@@ -53,7 +62,7 @@
   --font-display:'Marcellus','Cormorant Garamond',Georgia,'Times New Roman',serif;
   --font-body:'Manrope','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
 
-  --shell:min(1200px,92vw);
+  --shell:min(1200px,calc(92 * var(--vw)));
   --radius:16px;
   --radius-sm:10px;
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -89,14 +98,14 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- 2  Layout primitives ----------------------------------------- */
 .shell{width:var(--shell);margin-inline:auto}
 
-.section{padding:clamp(56px,7vw,96px) 0}
+.section{padding:clamp(56px,calc(7 * var(--vw)),96px) 0}
 .section--paper{background:var(--paper)}
 .section--ink{background:var(--ink);color:var(--mist)}
 .section--ink h2,.section--ink h3{color:var(--white)}
 
-.sec-head{max-width:760px;margin-bottom:clamp(30px,4vw,46px)}
+.sec-head{max-width:760px;margin-bottom:clamp(30px,calc(4 * var(--vw)),46px)}
 .sec-head--center{margin-inline:auto;text-align:center}
-.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-top:10px}
+.sec-head h2{font-size:clamp(1.7rem,calc(3.4 * var(--vw)),2.5rem);margin-top:10px}
 .sec-head p{margin-top:14px;color:var(--slate);font-size:1.03rem}
 .section--ink .sec-head p{color:var(--mist)}
 /* Cards keep their own white background inside a navy band, so their
@@ -152,10 +161,10 @@ ul{margin:0;padding:0;list-style:none}
 }
 .fin-header.is-stuck{box-shadow:var(--shadow-md);background:rgba(255,255,255,.97)}
 .fin-header__bar{
-  height:var(--header-h);display:flex;align-items:center;gap:clamp(12px,2.4vw,30px);
+  height:var(--header-h);display:flex;align-items:center;gap:clamp(12px,calc(2.4 * var(--vw)),30px);
 }
 
-.brand{display:flex;align-items:center;gap:clamp(10px,1.6vw,18px);flex:none}
+.brand{display:flex;align-items:center;gap:clamp(10px,calc(1.6 * var(--vw)),18px);flex:none}
 
 /* Logo and wordmark are one link to the section home, so the whole lockup is
    clickable rather than just the image. */
@@ -168,19 +177,19 @@ ul{margin:0;padding:0;list-style:none}
    in the logo's green. */
 .brand__name{
   font-family:var(--font-display);
-  font-size:clamp(.92rem,1.42vw,1.3rem);
+  font-size:clamp(.92rem,calc(1.42 * var(--vw)),1.3rem);
   font-weight:700;line-height:1.2;letter-spacing:.02em;white-space:nowrap;
   color:var(--logo-blue);
   -webkit-text-stroke:.5px var(--logo-blue);
 }
 .brand__sub{
-  font-size:clamp(.6rem,.74vw,.72rem);
+  font-size:clamp(.6rem,calc(.74 * var(--vw)),.72rem);
   font-weight:800;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
   color:var(--logo-green);margin-top:5px;
 }
-@media (max-width:1240px){
-  .brand__name{font-size:clamp(.9rem,1.32vw,1.04rem)}
-  .brand__sub{font-size:clamp(.62rem,.72vw,.68rem);letter-spacing:.15em}
+@media (max-width:767.98px){
+  .brand__name{font-size:clamp(.9rem,calc(1.32 * var(--vw)),1.04rem)}
+  .brand__sub{font-size:clamp(.62rem,calc(.72 * var(--vw)),.68rem);letter-spacing:.15em}
 }
 
 .fin-nav{display:flex;align-items:center;gap:2px;margin-left:auto}
@@ -222,7 +231,7 @@ ul{margin:0;padding:0;list-style:none}
   position:relative;isolation:isolate;overflow:hidden;
   background:linear-gradient(150deg,var(--ink) 0%,var(--navy) 52%,var(--navy-3) 100%);
   color:var(--mist);
-  padding:clamp(64px,9vw,116px) 0 clamp(56px,7vw,92px);
+  padding:clamp(64px,calc(9 * var(--vw)),116px) 0 clamp(56px,calc(7 * var(--vw)),92px);
 }
 .hero__bg{
   position:absolute;inset:0;z-index:-2;
@@ -242,11 +251,11 @@ ul{margin:0;padding:0;list-style:none}
 .hero__inner{max-width:820px}
 .hero h1{
   color:var(--white);
-  font-size:clamp(2.1rem,5.2vw,3.5rem);
+  font-size:clamp(2.1rem,calc(5.2 * var(--vw)),3.5rem);
   letter-spacing:.005em;margin-top:16px;
 }
 .hero h1 em{font-style:normal;color:var(--gold)}
-.hero__lead{margin-top:20px;font-size:clamp(1.02rem,1.7vw,1.16rem);color:var(--mist);max-width:62ch}
+.hero__lead{margin-top:20px;font-size:clamp(1.02rem,calc(1.7 * var(--vw)),1.16rem);color:var(--mist);max-width:62ch}
 .hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 
 /* Trust strip under the hero copy — qualitative, no invented figures. */
@@ -296,7 +305,7 @@ ul{margin:0;padding:0;list-style:none}
 
 /* ---------- 6  Pillar sections (A, B, C) --------------------------------- */
 .pillar__grid{
-  display:grid;gap:clamp(24px,3vw,44px);
+  display:grid;gap:clamp(24px,calc(3 * var(--vw)),44px);
   grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
   align-items:start;
 }
@@ -452,9 +461,9 @@ input[type=range]::-moz-range-thumb{
 .est__note{font-size:.8rem;color:var(--mist-dim);margin-top:16px;line-height:1.6}
 
 /* ---------- 10  Footer & floating action --------------------------------- */
-.fin-contact{background:var(--ink);color:var(--mist);padding:clamp(48px,6vw,76px) 0}
+.fin-contact{background:var(--ink);color:var(--mist);padding:clamp(48px,calc(6 * var(--vw)),76px) 0}
 .fin-contact__grid{display:grid;gap:32px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center}
-.fin-contact h2{color:var(--white);font-size:clamp(1.6rem,3vw,2.2rem)}
+.fin-contact h2{color:var(--white);font-size:clamp(1.6rem,calc(3 * var(--vw)),2.2rem)}
 .fin-contact p{margin-top:12px;color:var(--mist)}
 .fin-contact__rows{display:grid;gap:16px}
 .fin-contact__rows a{border-bottom:1px dashed rgba(201,217,236,.35);transition:color .2s,border-color .2s}
@@ -469,10 +478,10 @@ input[type=range]::-moz-range-thumb{
 
 .quick-links .ql-title{
   font-family:var(--font-display);font-weight:400;
-  font-size:clamp(1.5rem,2.6vw,2.1rem);
+  font-size:clamp(1.5rem,calc(2.6 * var(--vw)),2.1rem);
   color:var(--white);letter-spacing:.05em;margin-bottom:20px;
 }
-.quick-links .ql-list{display:flex;flex-direction:column;gap:2px;padding-left:clamp(4px,1.6vw,22px)}
+.quick-links .ql-list{display:flex;flex-direction:column;gap:2px;padding-left:clamp(4px,calc(1.6 * var(--vw)),22px)}
 .quick-links a,
 .quick-links summary{
   display:block;padding:8px 0;font-size:1rem;line-height:1.35;
@@ -525,7 +534,7 @@ input[type=range]::-moz-range-thumb{
   font-family:var(--font-display);font-style:italic;font-size:.92rem;
   color:var(--gold);font-weight:600;margin-left:auto;text-align:right;
 }
-@media (max-width:900px){
+@media (max-width:767.98px){
   .fin-contact__grid--links{grid-template-columns:1fr}
   .quick-links .ql-list{padding-left:0}
 }
@@ -577,7 +586,7 @@ input[type=range]::-moz-range-thumb{
 }
 
 /* ---------- 12  Responsive ------------------------------------------------ */
-@media (max-width:1040px){
+@media (max-width:767.98px){
   .pillar__grid{grid-template-columns:1fr}
   .pillar__aside{position:static}
   .timeline__steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
@@ -586,7 +595,7 @@ input[type=range]::-moz-range-thumb{
 
 /* The navigation collapses to the panel at 1260px, well above the 900px used
    for the rest of the layout. The header row needs about 1127px of the shell for
-   brand + links + call to action, which the 92vw shell only reaches at roughly
+   brand + links + call to action, which the calc(92 * var(--vw)) shell only reaches at roughly
    1225px wide — so the panel has to take over before that. The figure sits a
    little above the measured point because both the wordmark and the links are
    set in webfonts: if Marcellus or Manrope is slow or unavailable the fallback
@@ -598,11 +607,11 @@ input[type=range]::-moz-range-thumb{
    back a few pixels of padding through this band. It costs nothing visually at
    these widths and buys roughly 24px of slack — enough to absorb the difference
    between the webfont and its fallback without tipping into an overflow. */
-@media (min-width:1261px) and (max-width:1400px){
+@media (min-width:999999px) and (max-width:767.98px){
   .fin-nav a{padding:9px 9px}
 }
 
-@media (max-width:1260px){
+@media (max-width:767.98px){
   .fin-nav{
     position:absolute;top:100%;left:0;right:0;
     flex-direction:column;align-items:stretch;gap:4px;
@@ -611,7 +620,7 @@ input[type=range]::-moz-range-thumb{
     display:none;
     /* Cap the panel to the space under the sticky header and scroll it there,
        so nothing falls off the bottom on a short screen. */
-    max-height:calc(100vh - var(--header-h));max-height:calc(100svh - var(--header-h));
+    max-height:calc(calc(100 * var(--vh)) - var(--header-h));max-height:calc(100svh - var(--header-h));
     overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   }
   .fin-nav.is-open{display:flex}
@@ -623,7 +632,7 @@ input[type=range]::-moz-range-thumb{
   .nav-toggle{display:flex}
 }
 
-@media (max-width:900px){
+@media (max-width:767.98px){
   .fin-header .btn{display:none}
   .brand__text{display:none}
   .fin-contact__grid{grid-template-columns:1fr}
@@ -653,7 +662,8 @@ input[type=range]::-moz-range-thumb{
 
 /* ---------- Nav dropdown (Core Services) ---------------------------------- */
 .fin-nav .has-drop{position:relative}
-.fin-nav .has-drop > a::before{content:"\25BE";margin-left:7px;font-size:.7em;color:var(--gold-mid);vertical-align:middle}
+.fin-nav .has-drop > a{display:inline-flex;align-items:center;gap:7px}
+.fin-nav .has-drop > a::before{content:"\25BE";order:2;font-size:.7em;color:var(--gold-mid);line-height:1}
 .fin-nav .drop{
   position:absolute;top:100%;left:0;min-width:236px;
   background:var(--white);border:1px solid var(--line);border-radius:11px;
@@ -673,7 +683,7 @@ input[type=range]::-moz-range-thumb{
 .page-hero{
   position:relative;isolation:isolate;overflow:hidden;
   background:linear-gradient(150deg,var(--ink) 0%,var(--navy) 60%,var(--navy-3) 100%);
-  color:var(--mist);padding:clamp(38px,5.5vw,68px) 0 clamp(34px,5vw,58px);
+  color:var(--mist);padding:clamp(38px,calc(5.5 * var(--vw)),68px) 0 clamp(34px,calc(5 * var(--vw)),58px);
 }
 .page-hero::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -684,7 +694,7 @@ input[type=range]::-moz-range-thumb{
   mask-image:radial-gradient(ellipse 80% 80% at 78% 20%,#000 25%,transparent 76%);
   -webkit-mask-image:radial-gradient(ellipse 80% 80% at 78% 20%,#000 25%,transparent 76%);
 }
-.page-hero h1{color:var(--white);font-size:clamp(1.75rem,4vw,2.7rem);margin-top:14px}
+.page-hero h1{color:var(--white);font-size:clamp(1.75rem,calc(4 * var(--vw)),2.7rem);margin-top:14px}
 .page-hero__lead{margin-top:16px;max-width:66ch;color:var(--mist);font-size:1.03rem}
 .page-hero .btn{margin-top:26px}
 
@@ -696,7 +706,7 @@ input[type=range]::-moz-range-thumb{
 .crumb b{color:var(--mist);font-weight:600}
 
 /* ---------- Prev / next pager -------------------------------------------- */
-.pager{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:clamp(34px,4vw,52px)}
+.pager{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:clamp(34px,calc(4 * var(--vw)),52px)}
 .pager a{
   display:block;padding:22px 24px;border-radius:var(--radius);
   background:var(--white);border:1px solid var(--line);
@@ -739,7 +749,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
   text-transform:uppercase;color:var(--gold-mid);
 }
 
-@media (max-width:1260px){
+@media (max-width:767.98px){
   /* In the stacked mobile panel the dropdown just lists inline — there is no
      hover to open it on touch. */
   /* The wrappers are inline <span>s. Out of the absolute dropdown they stay
@@ -786,7 +796,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
    the panel carrying the at-a-glance figures. .hero__inner keeps its own
    max-width for the single-column pages, so nothing else had to change. */
 .hero__grid{
-  display:grid;gap:clamp(28px,4vw,52px);
+  display:grid;gap:clamp(28px,calc(4 * var(--vw)),52px);
   grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);
   align-items:center;
 }
@@ -806,7 +816,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
   color:var(--gold);
 }
 .hero__panel-figure{
-  font-family:var(--font-display);font-size:clamp(2.4rem,4.4vw,3.1rem);
+  font-family:var(--font-display);font-size:clamp(2.4rem,calc(4.4 * var(--vw)),3.1rem);
   color:var(--white);line-height:1;margin-top:12px;
 }
 .hero__panel-figure span{color:var(--gold);margin-left:2px}
@@ -833,20 +843,20 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
 
 /* ---------- Funding estimator -------------------------------------------- */
 .est{
-  display:grid;gap:clamp(20px,2.6vw,32px);
+  display:grid;gap:clamp(20px,calc(2.6 * var(--vw)),32px);
   grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
   align-items:start;
 }
 .est__inputs{
   background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
-  padding:clamp(24px,3vw,34px);box-shadow:var(--shadow-md);
+  padding:clamp(24px,calc(3 * var(--vw)),34px);box-shadow:var(--shadow-md);
 }
 .est__inputs .range-out{color:var(--navy)}
 
 .est__out{
   background:linear-gradient(160deg,var(--navy-2),var(--ink));
   border:1px solid rgba(201,217,236,.16);border-radius:var(--radius);
-  padding:clamp(24px,3vw,34px);color:var(--mist);
+  padding:clamp(24px,calc(3 * var(--vw)),34px);color:var(--mist);
   box-shadow:0 24px 60px rgba(3,10,20,.4);
 }
 .est__out-label{
@@ -854,7 +864,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
   color:var(--gold);
 }
 .est__out-figure{
-  font-family:var(--font-display);font-size:clamp(2.1rem,4vw,2.8rem);
+  font-family:var(--font-display);font-size:clamp(2.1rem,calc(4 * var(--vw)),2.8rem);
   color:var(--white);line-height:1.05;margin:10px 0 22px;
 }
 .est__out .readout{margin-bottom:22px}
@@ -869,7 +879,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
 /* Sits at the top right of the blue banner, with that facility's range above
    it. The facility type is fixed to the page it is on. */
 .page-hero--est > .shell{
-  display:grid;gap:clamp(28px,4vw,60px);
+  display:grid;gap:clamp(28px,calc(4 * var(--vw)),60px);
   grid-template-columns:minmax(0,1.2fr) minmax(0,430px);
   align-items:start;
 }
@@ -879,7 +889,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
 }
 .hero-est__range b{
   display:block;margin-top:6px;font-family:var(--font-display);font-weight:400;
-  font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.1;color:var(--white);
+  font-size:clamp(1.7rem,calc(3 * var(--vw)),2.2rem);line-height:1.1;color:var(--white);
 }
 .hero-est__range small{display:block;margin-top:8px;font-size:.76rem;line-height:1.5;color:var(--mist)}
 .hero-est__card{
@@ -908,8 +918,8 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
 .hero-est__note{margin-top:10px;font-size:.75rem;text-align:center;color:var(--slate)}
 
 /* ---------- Compliance notice -------------------------------------------- */
-.compliance{background:var(--paper);border-top:1px solid var(--line);padding:clamp(40px,5vw,64px) 0}
-.compliance .shell{max-width:min(880px,92vw);text-align:center}
+.compliance{background:var(--paper);border-top:1px solid var(--line);padding:clamp(40px,calc(5 * var(--vw)),64px) 0}
+.compliance .shell{max-width:min(880px,calc(92 * var(--vw)));text-align:center}
 .compliance h2{
   font-family:var(--font-body);font-weight:800;
   font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--slate);
@@ -917,7 +927,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
 .compliance p{margin-top:16px;font-size:.86rem;line-height:1.8;color:var(--slate)}
 
 /* ---------- Responsive --------------------------------------------------- */
-@media (max-width:1000px){
+@media (max-width:767.98px){
   .hero__grid{grid-template-columns:1fr}
   .hero__grid .hero__inner{max-width:820px}
   .est{grid-template-columns:1fr}
@@ -939,12 +949,12 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
    ========================================================================== */
 .sky-modal{
   position:fixed;inset:0;z-index:1000;display:none;
-  align-items:flex-start;justify-content:center;padding:5vh 16px;overflow:auto;
+  align-items:flex-start;justify-content:center;padding:calc(5 * var(--vh)) 16px;overflow:auto;
 }
 .sky-modal.open{display:flex}
 .sky-modal__backdrop{position:fixed;inset:0;background:rgba(6,16,29,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .sky-modal__card{
-  position:relative;z-index:1;width:min(460px,96vw);
+  position:relative;z-index:1;width:min(460px,calc(96 * var(--vw)));
   background:var(--white);border-radius:16px;overflow:hidden;
   box-shadow:0 30px 70px rgba(0,0,0,.5);
   animation:skyPop .3s var(--ease);
@@ -1032,7 +1042,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
    Start-up About page (.md-feature in startup.css). */
 .md-feature{
   display:grid;grid-template-columns:minmax(260px,340px) 1fr;
-  gap:clamp(24px,3.5vw,44px);align-items:stretch;
+  gap:clamp(24px,calc(3.5 * var(--vw)),44px);align-items:stretch;
   max-width:1140px;margin:0 auto;
 }
 .md-feature .md-note{max-width:none;margin:0}
@@ -1042,7 +1052,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
   box-shadow:0 18px 44px rgba(3,10,20,.35);background:#061C6B;
 }
 .md-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 62%}
-@media (max-width:860px){
+@media (max-width:767.98px){
   .md-feature{grid-template-columns:1fr}
   .md-photo{width:100%;max-width:340px;margin:0 auto;aspect-ratio:3/4;min-height:0}
 }
@@ -1050,7 +1060,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
 /* The MD's note sits on the ink band, so it carries its own light card. */
 .md-note{
   max-width:76ch;margin:0 auto;
-  padding:clamp(26px,3.4vw,40px);
+  padding:clamp(26px,calc(3.4 * var(--vw)),40px);
   border-radius:var(--radius);
   background:var(--white);border:1px solid var(--line);
 }
@@ -1123,7 +1133,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
 
 /* Reviews on the About page — mirrors the Company Setup .review cards. */
 .fin-reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-@media(max-width:900px){ .fin-reviews{grid-template-columns:1fr} }
+@media(max-width:767.98px){ .fin-reviews{grid-template-columns:1fr} }
 .fin-review{
   display:flex;flex-direction:column;gap:14px;margin:0;
   background:var(--white);border:1px solid var(--line);border-radius:14px;
@@ -1172,9 +1182,9 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
 /* Hover no longer pauses the marquee — the reviews keep moving under the cursor.
    Focus (keyboard) still pauses so a focused card can be read. */
 .fin-reviews-viewport:focus-within .fin-reviews-track{ animation-play-state:paused }
-.fin-reviews-track .fin-review{ flex:none;width:min(360px,78vw);margin:0 }
+.fin-reviews-track .fin-review{ flex:none;width:min(360px,calc(78 * var(--vw)));margin:0 }
 
-@media(max-width:900px){ .fin-reviews-track{animation-duration:62s} }
+@media(max-width:767.98px){ .fin-reviews-track{animation-duration:62s} }
 @media (prefers-reduced-motion: reduce) and (min-width: 999999px){
   .fin-reviews-track{animation:none}
   .fin-reviews-viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
@@ -1187,7 +1197,7 @@ a.metric:hover h3::after{opacity:1;transform:translateX(0)}
 .fin-contact a[href^="https://sky-corporateservices.com"]{ color:var(--gold); border-bottom-color:rgba(242,200,121,.45) }
 
 /* Terms / Privacy Policy links in the band, in place of the tagline */
-.foot-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(24px,4vw,52px);margin-left:auto}
+.foot-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px clamp(24px,calc(4 * var(--vw)),52px);margin-left:auto}
 .foot-legal a{
   position:relative;padding:4px 0;border:0;text-decoration:none;
   color:#FFFFFF;font-size:.92rem;font-weight:500;letter-spacing:.01em;transition:color .2s;

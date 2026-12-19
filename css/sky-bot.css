@@ -1,3 +1,12 @@
+/* ONE RATIO: the site is drawn at 1440px and scaled to the window by
+   js/one-ratio.js, so every screen wider than a phone shows the same
+   composition. Two consequences live in this file:
+     - vw/vh are written as calc(N * var(--vw)) / var(--vh): CSS zoom does not
+       scale viewport units, the variables do.
+     - every breakpoint above 768px was narrowed to 767.98px, because a media
+       query still tests the real window and would otherwise rearrange the
+       layout on a laptop or tablet. Those rules are the phone layout now. */
+:root{--vw:1vw;--vh:1vh}
 /* ============================================================
    SKY Bot: chat assistant that sits above the WhatsApp button.
    Self-contained: works on main, startup and financial pages.
@@ -103,8 +112,8 @@
   right: max(16px, var(--sb-right));
   bottom: calc(var(--sb-bottom) + var(--sb-size) + 14px);
   width: 380px;
-  max-width: calc(100vw - 32px);
-  height: min(600px, calc(100vh - var(--sb-bottom) - var(--sb-size) - 40px));
+  max-width: calc(calc(100 * var(--vw)) - 32px);
+  height: min(600px, calc(calc(100 * var(--vh)) - var(--sb-bottom) - var(--sb-size) - 40px));
   min-height: 320px;
   display: flex; flex-direction: column;
   background: #fff;
