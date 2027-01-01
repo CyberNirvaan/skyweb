@@ -1,0 +1,18 @@
+section.sky-guide{background:#fff;color:#203451;padding:clamp(36px,5vw,76px) 0;text-align:left;font:400 1rem/1.68 Manrope,Arial,sans-serif}
+.sky-guide .sky-guide-inner{width:min(90%,1080px);margin:auto}
+.sky-guide .sky-guide-label{font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;color:#285c4b;font-weight:700;margin:0 0 14px}
+.sky-guide h2,.sky-guide h3{color:#102b51;line-height:1.22;margin:0;letter-spacing:normal}
+.sky-guide h2{font-size:clamp(1.65rem,3vw,2.4rem);max-width:35ch}
+.sky-guide h3{font-size:1.22rem}
+.sky-guide .sky-guide-intro{max-width:80ch;margin:18px 0 28px;font-size:1.07rem}
+.sky-guide .sky-guide-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:4%;align-items:start}
+.sky-guide ol{list-style:decimal;padding-left:1.35em;margin:14px 0 0}
+.sky-guide li{margin-bottom:12px;padding-left:.25em}
+.sky-guide li::marker{font-weight:bold;color:#245f50}
+.sky-guide .sky-guide-example{padding:24px;background:#f2f6fa;border-left:3px solid #367a66}
+.sky-guide .sky-guide-example p{margin:12px 0 16px}
+.sky-guide a{color:#143f83;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.sky-guide a:hover{color:#245f50}
+.sky-guide .sky-guide-links{border-top:1px solid #d4dfe9;margin-top:26px;padding-top:20px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.sky-guide .sky-guide-links a:last-child{font-size:.9rem}
+@media(max-width:760px){.sky-guide .sky-guide-grid{grid-template-columns:1fr;gap:16px}.sky-guide .sky-guide-example{padding:18px}}
